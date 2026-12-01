@@ -154,7 +154,7 @@ The engine operates entirely in-browser within a Web Worker, ensuring non-blocki
 6.1.3. Evaluator processes CellRef nodes by looking up cell in context
 6.1.4. Evaluator processes UnaryOp nodes by evaluating operand then applying operator
 6.1.5. Evaluator processes BinaryOp nodes by evaluating both operands then applying operator
-6.1.6. Evaluator processes FunctionCall nodes by evaluating all arguments then applying function
+6.1.6. Evaluator processes FunctionCall nodes by evaluating all arguments then applying function. Note: the window argument of time-series functions (LAG, CHANGE, ROLLMEAN, ROLLSUM, ROLLSTD, ROLLRANK, ROLLWMA, ROLLCORR) is read from the AST as a numeric Literal node and is not evaluated as a matrix.
 6.1.7. Evaluator returns EvaluationError for undefined data fields
 6.1.8. Evaluator returns EvaluationError for undefined cell references
 6.1.9. Evaluator returns EvaluationError for invalid AST node types

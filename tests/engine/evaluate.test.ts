@@ -8,6 +8,8 @@ import { describe, it, expect } from 'vitest';
 import { evaluate, type EvaluationContext } from '../../src/engine/evaluate.js';
 import type { ASTNode, Matrix } from '../../src/engine/ast.js';
 import { createMatrix } from '../../src/engine/ast.js';
+import type { DataFieldName, FunctionName } from '../../src/engine/ast.js';
+import { parse } from '../../src/engine/parser.js';
 
 // ============================================================================
 // Test Helpers
@@ -841,4 +843,230 @@ describe('evaluate - Complex expressions', () => {
       expect(allElementsEqual(result.value, 30)).toBe(true);
     }
   });
+});
+
+// ============================================================================
+// Preservation (ts-window-bound-fix, task 2)
+// Observed on unfixed code; the fix must keep these results unchanged.
+// ============================================================================
+
+/**
+ * Builds a time-series FunctionCall with the given data arguments and window node.
+ */
+function tsCall(name: FunctionName, dataArgs: ASTNode[], window: ASTNode): ASTNode {
+  return { type: 'FunctionCall', name, args: [...dataArgs, window] };
+}
+
+const closeArg: ASTNode = { type: 'DataField', name: 'close' };
+
+describe('Preservation - ts window boundary d = nDays', () => {
+  // createTestContext has 5 days, all values valid.
+  it('ROLLMEAN(close, 5) gives the 5-day mean on the last row only', () => {
+    const context = createTestContext();
+    const result = evaluate(tsCall('ROLLMEAN', [closeArg], { type: 'Literal', value: 5 }), context);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const nStocks = 3;
+    for (let t = 0; t < 4; t++) {
+      for (let i = 0; i < nStocks; i++) {
+        expect(Number.isNaN(result.value.data[t * nStocks + i])).toBe(true);
+      }
+    }
+    // close[t][i] = 100 + 10t + i, mean over t = 0..4 is 120 + i
+    for (let i = 0; i < nStocks; i++) {
+      expect(result.value.data[4 * nStocks + i]).toBeCloseTo(120 + i, 10);
+    }
+  });
+
+  it('ROLLSUM(close, 5) gives the 5-day sum on the last row only', () => {
+    const context = createTestContext();
+    const result = evaluate(tsCall('ROLLSUM', [closeArg], { type: 'Literal', value: 5 }), context);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const nStocks = 3;
+    for (let t = 0; t < 4; t++) {
+      for (let i = 0; i < nStocks; i++) {
+        expect(Number.isNaN(result.value.data[t * nStocks + i])).toBe(true);
+      }
+    }
+    for (let i = 0; i < nStocks; i++) {
+      expect(result.value.data[4 * nStocks + i]).toBeCloseTo(5 * (120 + i), 10);
+    }
+  });
+
+  it.each<FunctionName>(['LAG', 'CHANGE'])('%s(close, 5) returns all NaN', name => {
+    const context = createTestContext();
+    const result = evaluate(tsCall(name, [closeArg], { type: 'Literal', value: 5 }), context);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.nDays).toBe(5);
+    expect(result.value.nStocks).toBe(3);
+    expect(allElementsEqual(result.value, NaN)).toBe(true);
+  });
+});
+
+describe('Preservation - invalid literal windows', () => {
+  const cases: Array<{ value: number; expected: string }> = [
+    { value: NaN, expected: 'numeric parameter' },
+    { value: 0, expected: 'positive integer parameter' },
+    { value: -1, expected: 'positive integer parameter' },
+    { value: 2.5, expected: 'positive integer parameter' },
+    { value: Infinity, expected: 'positive integer parameter' },
+  ];
+  const names: FunctionName[] = [
+    'LAG',
+    'CHANGE',
+    'ROLLMEAN',
+    'ROLLSUM',
+    'ROLLSTD',
+    'ROLLRANK',
+    'ROLLWMA',
+    'ROLLCORR',
+  ];
+
+  for (const name of names) {
+    for (const { value, expected } of cases) {
+      it(`${name} with Literal window ${value} returns "${expected}"`, () => {
+        const context = createTestContext();
+        const dataArgs: ASTNode[] =
+          name === 'ROLLCORR' ? [closeArg, { type: 'DataField', name: 'open' }] : [closeArg];
+        const result = evaluate(tsCall(name, dataArgs, { type: 'Literal', value }), context);
+
+        expect(result.ok).toBe(false);
+        if (result.ok) return;
+        expect(result.error.message).toContain(`Error calling function ${name}: `);
+        expect(result.error.message).toContain(expected);
+      });
+    }
+  }
+
+  // Observed on unfixed code: 1e400 overflows to Infinity and the parser rejects it
+  // (src/engine/parser.ts, `!isFinite(value)`), so it never reaches the evaluator.
+  // The evaluator-level Infinity path is covered by the Literal Infinity cases above.
+  it('parsed ROLLMEAN(close, 1e400) is rejected by the parser as an invalid number literal', () => {
+    const parsed = parse('ROLLMEAN(close, 1e400)');
+
+    expect(parsed.ok).toBe(false);
+    if (parsed.ok) return;
+    expect(parsed.error.message).toContain("Invalid number literal '1e400'");
+  });
+});
+
+describe('Preservation - ts error precedence', () => {
+  it('ROLLMEAN(A9, 2.5) with A9 undefined returns the cell error, not the window error', () => {
+    const result = evaluate(
+      tsCall('ROLLMEAN', [{ type: 'CellRef', cell: 'A9' }], { type: 'Literal', value: 2.5 }),
+      createTestContext()
+    );
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error.message).toContain('Undefined cell reference');
+    expect(result.error.message).toContain('A9');
+    expect(result.error.message).not.toContain('positive integer parameter');
+  });
+
+  it('ROLLMEAN(undefined_field, 5) returns the undefined-field error', () => {
+    // Field names are a closed union; cast to simulate a field missing from the context.
+    const missingField = 'undefined_field' as DataFieldName;
+    const result = evaluate(
+      tsCall('ROLLMEAN', [{ type: 'DataField', name: missingField }], { type: 'Literal', value: 5 }),
+      createTestContext()
+    );
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error.message).toContain('Unknown data field');
+    expect(result.error.message).toContain('undefined_field');
+  });
+
+  it('ROLLMEAN(close) returns the argument-count error', () => {
+    const ast: ASTNode = { type: 'FunctionCall', name: 'ROLLMEAN', args: [closeArg] };
+    const result = evaluate(ast, createTestContext());
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error.message).toContain('expects 2 argument(s), got 1');
+  });
+
+  it('ROLLCORR(close, 5) returns the argument-count error', () => {
+    const ast: ASTNode = {
+      type: 'FunctionCall',
+      name: 'ROLLCORR',
+      args: [closeArg, { type: 'Literal', value: 5 }],
+    };
+    const result = evaluate(ast, createTestContext());
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error.message).toContain('expects 3 argument(s), got 2');
+  });
+});
+
+describe('ts window fix - oversized literal windows', () => {
+  it('ROLLRANK(close, 1e8) on 5x3 returns an all-NaN 5x3 matrix', () => {
+    const result = evaluate(
+      tsCall('ROLLRANK', [closeArg], { type: 'Literal', value: 1e8 }),
+      createTestContext()
+    );
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.nDays).toBe(5);
+    expect(result.value.nStocks).toBe(3);
+    expect(allElementsEqual(result.value, NaN)).toBe(true);
+  });
+
+  it('ROLLMEAN(close, 1e21) returns an all-NaN matrix', () => {
+    const result = evaluate(
+      tsCall('ROLLMEAN', [closeArg], { type: 'Literal', value: 1e21 }),
+      createTestContext()
+    );
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.nDays).toBe(5);
+    expect(result.value.nStocks).toBe(3);
+    expect(allElementsEqual(result.value, NaN)).toBe(true);
+  });
+});
+
+describe('ts window fix - non-literal windows', () => {
+  const windows: Array<{ label: string; node: ASTNode }> = [
+    {
+      label: 'close*3',
+      node: { type: 'BinaryOp', op: 'mul', left: closeArg, right: { type: 'Literal', value: 3 } },
+    },
+    { label: 'A1', node: { type: 'CellRef', cell: 'A1' } },
+    {
+      label: '2+3',
+      node: {
+        type: 'BinaryOp',
+        op: 'add',
+        left: { type: 'Literal', value: 2 },
+        right: { type: 'Literal', value: 3 },
+      },
+    },
+    { label: '-5', node: { type: 'UnaryOp', op: 'neg', operand: { type: 'Literal', value: 5 } } },
+  ];
+
+  for (const { label, node } of windows) {
+    it(`ROLLMEAN(close, ${label}) returns a "numeric literal" error`, () => {
+      const context = createTestContext();
+      // A1 is defined so the error comes from the window rule, not an undefined reference.
+      const a1 = createMatrix(5, 3);
+      a1.data.fill(2);
+      context.cells.set('A1', a1);
+
+      const result = evaluate(tsCall('ROLLMEAN', [closeArg], node), context);
+
+      expect(result.ok).toBe(false);
+      if (result.ok) return;
+      expect(result.error.message).toContain('ROLLMEAN');
+      expect(result.error.message).toContain('numeric literal');
+    });
+  }
 });

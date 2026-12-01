@@ -11,6 +11,7 @@ import { evaluate, type EvaluationContext } from '../../src/engine/evaluate.js';
 import { DependencyGraph } from '../../src/engine/graph.js';
 import { computeWeights, computePnL } from '../../src/engine/backtest.js';
 import { createMatrix, getElement, setElement, type Matrix } from '../../src/engine/ast.js';
+import * as ops from '../../src/engine/operators.js';
 
 // ============================================================================
 // Sample Market Data Helper
@@ -769,5 +770,64 @@ describe('Integration: Realistic Alpha Expressions', () => {
         expect(Math.abs(sector1Mean)).toBeLessThan(1e-10);
       }
     }
+  });
+});
+
+describe('Integration: ts window fix (parse → evaluate)', () => {
+  it('XRANK(ROLLRANK(close, 1e8)) returns all NaN in under 1000 ms', () => {
+    const context = createSampleContext();
+    const parseResult = parse('XRANK(ROLLRANK(close, 1e8))');
+    expect(parseResult.ok).toBe(true);
+    if (!parseResult.ok) return;
+
+    const start = performance.now();
+    const evalResult = evaluate(parseResult.value, context);
+    const elapsed = performance.now() - start;
+
+    expect(elapsed).toBeLessThan(1000);
+    expect(evalResult.ok).toBe(true);
+    if (!evalResult.ok) return;
+    expect(evalResult.value.nDays).toBe(context.data.close.nDays);
+    expect(evalResult.value.nStocks).toBe(context.data.close.nStocks);
+    for (let k = 0; k < evalResult.value.data.length; k++) {
+      expect(Number.isNaN(evalResult.value.data[k])).toBe(true);
+    }
+  });
+
+  it('ROLLMEAN(close, 5) matches ops.ROLLMEAN(close, 5)', () => {
+    const context = createSampleContext();
+    const parseResult = parse('ROLLMEAN(close, 5)');
+    expect(parseResult.ok).toBe(true);
+    if (!parseResult.ok) return;
+
+    const evalResult = evaluate(parseResult.value, context);
+    expect(evalResult.ok).toBe(true);
+    if (!evalResult.ok) return;
+
+    const expected = ops.ROLLMEAN(context.data.close, 5);
+    expect(evalResult.value.nDays).toBe(expected.nDays);
+    expect(evalResult.value.nStocks).toBe(expected.nStocks);
+    for (let k = 0; k < expected.data.length; k++) {
+      const a = evalResult.value.data[k];
+      const b = expected.data[k];
+      if (Number.isNaN(b)) {
+        expect(Number.isNaN(a)).toBe(true);
+      } else {
+        expect(a).toBe(b);
+      }
+    }
+  });
+
+  it('ROLLMEAN(close, 2+3) returns the "numeric literal" error', () => {
+    const context = createSampleContext();
+    const parseResult = parse('ROLLMEAN(close, 2+3)');
+    expect(parseResult.ok).toBe(true);
+    if (!parseResult.ok) return;
+
+    const evalResult = evaluate(parseResult.value, context);
+    expect(evalResult.ok).toBe(false);
+    if (evalResult.ok) return;
+    expect(evalResult.error.message).toContain('ROLLMEAN');
+    expect(evalResult.error.message).toContain('numeric literal');
   });
 });

@@ -7,7 +7,13 @@ import * as fc from 'fast-check';
 import {
   XSCALE,
   SECTOR_DEMEAN,
+  LAG,
+  CHANGE,
+  ROLLMEAN,
+  ROLLSUM,
+  ROLLSTD,
   ROLLRANK,
+  ROLLWMA,
   ROLLCORR,
 } from '../../src/engine/operators.js';
 import { createMatrix, Matrix } from '../../src/engine/ast.js';
@@ -541,6 +547,82 @@ describe('Property Tests: ROLLCORR', () => {
               }
             }
           }
+        }
+      ),
+      { numRuns: 1000 }
+    );
+  });
+});
+
+/**
+ * ts-window-bound-fix: oversized windows (d > nDays) give an all-NaN matrix of
+ * the input shape. One property per time-series operator.
+ */
+describe('Property Tests: time-series operators with d > nDays', () => {
+  type TsOp = (x: Matrix, d: number) => Matrix;
+
+  // nanProbability 0 keeps the generator deterministic; NaN still comes from fc.constant(NaN)
+  const matrixArb = (): fc.Arbitrary<Matrix> => arbitraryMatrix(2, 10, 1, 10, 0);
+
+  // Integer d in (nDays, 1e21]; the large constants are integer-valued doubles beyond 2^53
+  const oversizedWindow = (nDays: number): fc.Arbitrary<number> =>
+    fc.oneof(
+      fc.integer({ min: nDays + 1, max: 2 ** 31 - 1 }),
+      fc.constantFrom(1e8, 1e10, 1e15, 1e21)
+    );
+
+  const assertAllNaNWithShape = (result: Matrix, x: Matrix): void => {
+    if (result.nDays !== x.nDays || result.nStocks !== x.nStocks) {
+      throw new Error(
+        `Shape mismatch: got ${result.nDays}x${result.nStocks}, expected ${x.nDays}x${x.nStocks}`
+      );
+    }
+    if (result.data.length !== x.nDays * x.nStocks) {
+      throw new Error(`Data length ${result.data.length} != ${x.nDays * x.nStocks}`);
+    }
+    for (let k = 0; k < result.data.length; k++) {
+      if (!Number.isNaN(result.data[k])) {
+        throw new Error(`Expected NaN at index ${k}, got ${result.data[k]}`);
+      }
+    }
+  };
+
+  const unaryOps: ReadonlyArray<readonly [string, TsOp]> = [
+    ['LAG', LAG],
+    ['CHANGE', CHANGE],
+    ['ROLLMEAN', ROLLMEAN],
+    ['ROLLSUM', ROLLSUM],
+    ['ROLLSTD', ROLLSTD],
+    ['ROLLRANK', ROLLRANK],
+    ['ROLLWMA', ROLLWMA],
+  ];
+
+  for (const [name, op] of unaryOps) {
+    it(`**Validates: Requirements 2.1, 2.3, 3.8** - ${name}(x, d) with d > nDays is all NaN with input shape`, () => {
+      fc.assert(
+        fc.property(
+          matrixArb().chain((x) => fc.tuple(fc.constant(x), oversizedWindow(x.nDays))),
+          ([x, d]) => {
+            assertAllNaNWithShape(op(x, d), x);
+          }
+        ),
+        { numRuns: 1000 }
+      );
+    });
+  }
+
+  it('**Validates: Requirements 2.1, 2.3, 3.8** - ROLLCORR(x, y, d) with d > nDays is all NaN with input shape', () => {
+    fc.assert(
+      fc.property(
+        matrixArb().chain((x) =>
+          fc.tuple(
+            fc.constant(x),
+            arbitraryMatrix(x.nDays, x.nDays, x.nStocks, x.nStocks, 0),
+            oversizedWindow(x.nDays)
+          )
+        ),
+        ([x, y, d]) => {
+          assertAllNaNWithShape(ROLLCORR(x, y, d), x);
         }
       ),
       { numRuns: 1000 }

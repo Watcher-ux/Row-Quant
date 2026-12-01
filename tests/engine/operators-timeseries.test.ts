@@ -4,6 +4,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { createMatrix, getElement, setElement } from '../../src/engine/ast.js';
+import type { Matrix } from '../../src/engine/ast.js';
 import { LAG, CHANGE, ROLLMEAN, ROLLSUM, ROLLSTD, ROLLRANK, ROLLWMA, ROLLCORR } from '../../src/engine/operators.js';
 
 describe('LAG', () => {
@@ -909,5 +910,70 @@ describe('ROLLCORR', () => {
 
     // Stock 1: correlation should be -1.0
     expect(getElement(result, 2, 1)).toBeCloseTo(-1.0, 10);
+  });
+});
+
+describe('time-series window scaling (informative, ts-window-bound-fix)', () => {
+  it('logs how ROLLMEAN run time scales with an oversized window', () => {
+    const x = createMatrix(5, 3);
+    for (let k = 0; k < x.data.length; k++) {
+      x.data[k] = k + 1;
+    }
+
+    const time = (d: number): number => {
+      const start = performance.now();
+      ROLLMEAN(x, d);
+      return performance.now() - start;
+    };
+
+    const t6 = time(1e6);
+    const t7 = time(1e7);
+    const ratio = t6 > 0 ? t7 / t6 : Number.POSITIVE_INFINITY;
+    console.log(
+      `ROLLMEAN 5x3: d=1e6 ${t6.toFixed(2)} ms, d=1e7 ${t7.toFixed(2)} ms, ratio ${ratio.toFixed(2)}`
+    );
+  }, 60_000);
+});
+
+describe('time-series operators with d > nDays (ts-window-bound-fix)', () => {
+  type TsOp = (x: Matrix, d: number) => Matrix;
+
+  const filled = (nDays: number, nStocks: number, offset: number): Matrix => {
+    const m = createMatrix(nDays, nStocks);
+    for (let k = 0; k < m.data.length; k++) {
+      m.data[k] = k + 1 + offset;
+    }
+    return m;
+  };
+
+  const y = filled(5, 3, 7);
+  const ops: ReadonlyArray<readonly [string, TsOp]> = [
+    ['LAG', LAG],
+    ['CHANGE', CHANGE],
+    ['ROLLMEAN', ROLLMEAN],
+    ['ROLLSUM', ROLLSUM],
+    ['ROLLSTD', ROLLSTD],
+    ['ROLLRANK', ROLLRANK],
+    ['ROLLWMA', ROLLWMA],
+    ['ROLLCORR', (x, d) => ROLLCORR(x, y, d)],
+  ];
+
+  for (const [name, op] of ops) {
+    for (const d of [6, 1e8, 1e21]) {
+      it(`${name} with d = ${d} on 5x3 returns an all-NaN 5x3 matrix`, () => {
+        const x = filled(5, 3, 0);
+        const result = op(x, d);
+        expect(result.nDays).toBe(5);
+        expect(result.nStocks).toBe(3);
+        expect(result.data.length).toBe(15);
+        expect(Array.from(result.data).every(Number.isNaN)).toBe(true);
+      });
+    }
+  }
+
+  it('ROLLCORR with mismatched shapes and d = 1e21 still throws the dimension error', () => {
+    const x = filled(5, 3, 0);
+    const z = filled(4, 3, 0);
+    expect(() => ROLLCORR(x, z, 1e21)).toThrow('Matrix dimensions must match');
   });
 });

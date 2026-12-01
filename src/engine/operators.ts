@@ -21,7 +21,7 @@ import { Matrix, createMatrix } from './ast.js';
  * Preconditions:
  * - x is a valid Matrix
  * - d >= 1 (integer)
- * - d < x.nDays
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -35,6 +35,11 @@ import { Matrix, createMatrix } from './ast.js';
  */
 export function LAG(x: Matrix, d: number): Matrix {
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {
@@ -62,6 +67,7 @@ export function LAG(x: Matrix, d: number): Matrix {
  * Preconditions:
  * - x is a valid Matrix
  * - d >= 1 (integer)
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -75,6 +81,11 @@ export function LAG(x: Matrix, d: number): Matrix {
  */
 export function CHANGE(x: Matrix, d: number): Matrix {
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {
@@ -105,6 +116,7 @@ export function CHANGE(x: Matrix, d: number): Matrix {
  * Preconditions:
  * - x is a valid Matrix
  * - d >= 1 (integer)
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -117,6 +129,11 @@ export function CHANGE(x: Matrix, d: number): Matrix {
  */
 export function ROLLMEAN(x: Matrix, d: number): Matrix {
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {
@@ -158,6 +175,7 @@ export function ROLLMEAN(x: Matrix, d: number): Matrix {
  * Preconditions:
  * - x is a valid Matrix
  * - d >= 1 (integer)
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -170,6 +188,11 @@ export function ROLLMEAN(x: Matrix, d: number): Matrix {
  */
 export function ROLLSUM(x: Matrix, d: number): Matrix {
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {
@@ -212,6 +235,7 @@ export function ROLLSUM(x: Matrix, d: number): Matrix {
  * Preconditions:
  * - x is a valid Matrix
  * - d >= 1 (integer)
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -224,6 +248,11 @@ export function ROLLSUM(x: Matrix, d: number): Matrix {
  */
 export function ROLLSTD(x: Matrix, d: number): Matrix {
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {
@@ -280,6 +309,7 @@ export function ROLLSTD(x: Matrix, d: number): Matrix {
  * Preconditions:
  * - x is a valid Matrix
  * - d >= 1 (integer)
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -293,6 +323,11 @@ export function ROLLSTD(x: Matrix, d: number): Matrix {
  */
 export function ROLLRANK(x: Matrix, d: number): Matrix {
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {
@@ -1068,6 +1103,7 @@ export function SECTOR_DEMEAN(x: Matrix, groups: Matrix): Matrix {
  * Preconditions:
  * - x is a valid Matrix
  * - d >= 1 (integer)
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -1081,6 +1117,11 @@ export function SECTOR_DEMEAN(x: Matrix, groups: Matrix): Matrix {
  */
 export function ROLLWMA(x: Matrix, d: number): Matrix {
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {
@@ -1136,6 +1177,7 @@ export function ROLLWMA(x: Matrix, d: number): Matrix {
  * Preconditions:
  * - x and y are valid Matrices with same dimensions
  * - d >= 1 (integer)
+ * - if d > x.nDays, returns an all-NaN matrix without iterating over the window
  * 
  * Postconditions:
  * - Returns Matrix with same dimensions as x
@@ -1155,6 +1197,11 @@ export function ROLLCORR(x: Matrix, y: Matrix, d: number): Matrix {
   }
   
   const result = createMatrix(x.nDays, x.nStocks);
+  // Window longer than the series: every window has < d valid values.
+  // createMatrix fills with NaN, so result is already the correct output.
+  if (d > x.nDays) {
+    return result;
+  }
   
   // Process each stock independently
   for (let i = 0; i < x.nStocks; i++) {

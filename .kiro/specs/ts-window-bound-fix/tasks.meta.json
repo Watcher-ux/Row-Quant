@@ -1,0 +1,344 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Oversized literal: [\"ROLLRANK\", 1e8] on 5x3 took 2353.6 ms (expected < 1000). Non-literal window: [\"LAG\", BinaryOp add(Literal 2, Literal 3), 2x2 context with close all 1] returned ok: true (expected ok: false with \"numeric literal\"). Also confirmed directly: ROLLMEAN(close, close*3) returns ok: true; ROLLMEAN(close, -5) returns \"Error calling function ROLLMEAN: Function ROLLMEAN requires a positive integer parameter, got -5\" (no \"numeric literal\").",
+      "lastRunTimestamp": 1795796015695
+    },
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796120475963
+    },
+    "4.3 Verify bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121123501
+    },
+    "4.4 Verify preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121170250
+    },
+    "6.2 Write the timing property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121411896
+    },
+    "6.3 Write the non-literal window property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121500109
+    },
+    "6.4 Write the evaluator-level all-NaN property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121573537
+    },
+    "6.5 Confirm the in-range equivalence property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121652629
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793485687
+      },
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793501326
+      },
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795796037378
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793485848
+      },
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795796044603
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120633144
+      }
+    ],
+    "3.1 Add the early all-NaN return when `d > x.nDays`": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793485973
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120633335
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120730779
+      }
+    ],
+    "3.2 Add operator tests for the new branch": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486071
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120731016
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120866186
+      }
+    ],
+    "4.1 Read the window from the AST and apply the error precedence": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486139
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120866445
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120986072
+      }
+    ],
+    "4.2 Add evaluator unit and integration tests": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486222
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120986218
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121088787
+      }
+    ],
+    "4.3 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486301
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121089511
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121140697
+      }
+    ],
+    "4.4 Verify preservation tests still pass": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486368
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121140830
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121227093
+      }
+    ],
+    "5. Add the window note to formula-engine requirement 6.1.6": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486442
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121233239
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121281180
+      }
+    ],
+    "6.1 Add large-window generators": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486521
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121281465
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121352610
+      }
+    ],
+    "6.2 Write the timing property": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486611
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121352920
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121426146
+      }
+    ],
+    "6.3 Write the non-literal window property": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486736
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121426420
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121516090
+      }
+    ],
+    "6.4 Write the evaluator-level all-NaN property": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486806
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121515288
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121590807
+      }
+    ],
+    "6.5 Confirm the in-range equivalence property": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486885
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121590926
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121668983
+      }
+    ],
+    "6.6 Raise existing properties to 1000 runs and remove `any`": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793486952
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121668853
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121756524
+      }
+    ],
+    "7. Delete `tests/engine/operators.test.ts.backup`": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793487015
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121757090
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121795051
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass and commit": [
+      {
+        "executionId": "86824839-078f-4338-a265-06abf01aa544",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1795793487070
+      },
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121795180
+      }
+    ],
+    "3. Fix time-series operators in `src/engine/operators.ts`": [
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796120866324
+      }
+    ],
+    "4. Fix window extraction in `src/engine/evaluate.ts`": [
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121227183
+      }
+    ],
+    "6. Strengthen `tests/engine/evaluate.prop.test.ts`": [
+      {
+        "executionId": "8265d15c-f416-49a8-9330-e87a265753e8",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796121756628
+      }
+    ]
+  }
+}

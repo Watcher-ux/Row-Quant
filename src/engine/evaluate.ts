@@ -218,7 +218,37 @@ function evaluateFunctionCall(
   ast: { type: 'FunctionCall'; name: FunctionName; args: ASTNode[] },
   context: EvaluationContext
 ): Result<Matrix, EvaluationError> {
-  // Evaluate all arguments
+  const arity = WINDOW_ARITY[ast.name];
+
+  // Time-series call with the correct arity: evaluate only the data arguments;
+  // the window argument is read from the AST, never evaluated as a matrix.
+  if (arity !== undefined && ast.args.length === arity) {
+    const dataArgs: Matrix[] = [];
+    for (let i = 0; i < arity - 1; i++) {
+      const argResult = evaluate(ast.args[i], context);
+      if (!argResult.ok) {
+        return argResult; // Short-circuit on first error
+      }
+      dataArgs.push(argResult.value);
+    }
+
+    try {
+      const d = extractWindow(ast.args[arity - 1], ast.name);
+      const result = applyTimeSeries(ast.name, dataArgs, d);
+      return { ok: true, value: result };
+    } catch (error) {
+      return {
+        ok: false,
+        error: {
+          message: `Error calling function ${ast.name}: ${(error as Error).message}`,
+          node: ast,
+        },
+      };
+    }
+  }
+
+  // All other calls (including time-series calls with the wrong arity):
+  // evaluate all arguments left to right, then apply.
   const argResults: Matrix[] = [];
   
   for (const argNode of ast.args) {
@@ -231,6 +261,10 @@ function evaluateFunctionCall(
 
   // Apply function
   try {
+    if (arity !== undefined) {
+      // Wrong arity for a time-series call: same error as before the fix
+      validateArgCount(ast.name, argResults, arity);
+    }
     const result = applyFunction(ast.name, argResults);
     return { ok: true, value: result };
   } catch (error) {
@@ -323,40 +357,6 @@ function applyFunction(name: FunctionName, args: Matrix[]): Matrix {
       validateArgCount(name, args, 2);
       return ops.SECTOR_DEMEAN(args[0], args[1]);
 
-    // Time-series operators (2 arguments: matrix + window)
-    case 'LAG':
-      validateArgCount(name, args, 2);
-      return ops.LAG(args[0], extractScalar(args[1], name));
-    
-    case 'CHANGE':
-      validateArgCount(name, args, 2);
-      return ops.CHANGE(args[0], extractScalar(args[1], name));
-    
-    case 'ROLLMEAN':
-      validateArgCount(name, args, 2);
-      return ops.ROLLMEAN(args[0], extractScalar(args[1], name));
-    
-    case 'ROLLSUM':
-      validateArgCount(name, args, 2);
-      return ops.ROLLSUM(args[0], extractScalar(args[1], name));
-    
-    case 'ROLLSTD':
-      validateArgCount(name, args, 2);
-      return ops.ROLLSTD(args[0], extractScalar(args[1], name));
-    
-    case 'ROLLRANK':
-      validateArgCount(name, args, 2);
-      return ops.ROLLRANK(args[0], extractScalar(args[1], name));
-    
-    case 'ROLLWMA':
-      validateArgCount(name, args, 2);
-      return ops.ROLLWMA(args[0], extractScalar(args[1], name));
-
-    // Time-series operators (3 arguments: matrix + matrix + window)
-    case 'ROLLCORR':
-      validateArgCount(name, args, 3);
-      return ops.ROLLCORR(args[0], args[1], extractScalar(args[2], name));
-
     // Conditional operator (3 arguments)
     case 'IF':
       validateArgCount(name, args, 3);
@@ -379,14 +379,62 @@ function validateArgCount(functionName: string, args: Matrix[], expected: number
 }
 
 /**
- * Extracts a scalar value from a matrix for use as a parameter.
- * Assumes the matrix is constant (all elements have the same value).
- * Uses the first element as the representative value.
+ * Number of arguments (data arguments + trailing window) for each
+ * time-series function. The window is always the last argument.
  */
-function extractScalar(matrix: Matrix, functionName: string): number {
-  const value = matrix.data[0];
-  
-  if (isNaN(value)) {
+const WINDOW_ARITY: Partial<Record<FunctionName, number>> = {
+  LAG: 2,
+  CHANGE: 2,
+  ROLLMEAN: 2,
+  ROLLSUM: 2,
+  ROLLSTD: 2,
+  ROLLRANK: 2,
+  ROLLWMA: 2,
+  ROLLCORR: 3,
+};
+
+/**
+ * Dispatches a time-series function to its implementation.
+ * `data` holds the evaluated data arguments; `d` is the validated window.
+ */
+function applyTimeSeries(name: FunctionName, data: Matrix[], d: number): Matrix {
+  switch (name) {
+    case 'LAG':
+      return ops.LAG(data[0], d);
+    case 'CHANGE':
+      return ops.CHANGE(data[0], d);
+    case 'ROLLMEAN':
+      return ops.ROLLMEAN(data[0], d);
+    case 'ROLLSUM':
+      return ops.ROLLSUM(data[0], d);
+    case 'ROLLSTD':
+      return ops.ROLLSTD(data[0], d);
+    case 'ROLLRANK':
+      return ops.ROLLRANK(data[0], d);
+    case 'ROLLWMA':
+      return ops.ROLLWMA(data[0], d);
+    case 'ROLLCORR':
+      return ops.ROLLCORR(data[0], data[1], d);
+    default:
+      throw new Error(`Unknown time-series function: ${name}`);
+  }
+}
+
+/**
+ * Reads a time-series window from the AST. The window must be a numeric
+ * Literal node holding a positive integer. Pure; throws on invalid input.
+ * No upper bound is checked here: operators handle d > nDays.
+ */
+function extractWindow(node: ASTNode, functionName: FunctionName): number {
+  if (node.type !== 'Literal') {
+    throw new Error(
+      `Function ${functionName} window must be a numeric literal, got ${node.type}`
+    );
+  }
+
+  const value = node.value;
+
+  if (Number.isNaN(value)) {
     throw new Error(`Function ${functionName} requires a numeric parameter, got NaN`);
   }
   
