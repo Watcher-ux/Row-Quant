@@ -26,6 +26,8 @@ npm test        # unit + property-based tests
 
 Kiro authored the formula-engine spec (`formula-engine/tasks.md`) and is driving implementation task by task. Task 1 — defining AST types and the Matrix data structure — has been marked in-progress (`[-]`), indicating Kiro has started generating `src/engine/ast.ts` with node types, the `Matrix` interface, and helper functions.
 
+Formula-engine requirements update (4.1.14a): `max` and `min` are written in function-call form, `max(a, b)` / `min(a, b)`, and parse to the binary operators max/min instead of a function call. Any argument count other than 2 is a parse error.
+
 ## License
 
 MIT

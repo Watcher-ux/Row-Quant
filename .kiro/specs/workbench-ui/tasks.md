@@ -146,7 +146,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - Read every `src/engine/*.ts` file with `node:fs` and assert none imports from `../ui`, `src/ui`, or `react`
     - _Requirements: 4.13_
 
-- [-] 5. Checkpoint: Wave 2 gate
+- [x] 5. Checkpoint: Wave 2 gate
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
   - Commit with `git add src tests .kiro public README.md` then `git commit -m "workbench-ui: wave 2 data loader and engine worker"`; never `git add -A`
@@ -155,16 +155,27 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
 - [ ] 6. Wave 3: Pure UI modules
-  - [~] 6.1 Implement `src/ui/model.ts`
+  - [x] 6.0 Fix max/min parsing (user-approved engine change)
+    - Parser (`src/engine/parser.ts`): when a function call is named `max` or `min` with exactly 2 arguments, produce `BinaryOp` with op `max`/`min` (left = arg 0, right = arg 1) instead of a `FunctionCall`. With any other argument count, return a parse error saying it takes exactly 2 arguments (e.g. "max takes exactly 2 arguments, got 1"), with position info like other parse errors
+    - Keep the printer's function-call form (`max(a, b)`) in `src/engine/ast.ts` so it round-trips
+    - Remove the max/min exclusion from the parser round-trip property test (`tests/engine/parser.prop.test.ts`) so the generator now covers `BinaryOp` max/min. Don't lower `numRuns`
+    - Add unit tests that go through parse then evaluate: `max(close, open)` and `min(close, open)` equal the element-wise `ops.max_op`/`min_op` result; `NaN` in either operand propagates to `NaN` (per `semantics.md`); `max(close)` and `min(close, open, high)` give the argument-count parse error
+    - Add one line to `.kiro/specs/formula-engine/requirements.md` noting that max/min are written in function-call form `max(a, b)` and parse to the binary operators
+    - In `src/ui/functions.ts`: add `max` and `min` back to the operator/function reference used by `/?` help (examples `max(close, open)`, `min(close, open)` that parse and evaluate), drop the "known bug"/exclusion comment, and update `tests/ui/functions.test.ts` if it asserts the exclusion
+    - Run `npm test` and `npm run build`; the only allowed failures are the 7 known wall-clock tests in `tests/engine/performance.test.ts`
+    - Commit as its own commit: stage only the engine fix files (`src/engine/parser.ts`, any `src/engine` change, `tests/engine/*`, `.kiro/specs/formula-engine/requirements.md`) by name, with message "Fix max/min parsing". Do NOT include the uncommitted wave 3 UI files (`src/ui/*`, `tests/ui/*`) in this commit; leave the `src/ui/functions.ts` change uncommitted for the wave 3 commit. Do not push
+    - _Requirements: engine fix approved by user; supports Function_Reference in Requirement 7 (/? help)_
+
+  - [x] 6.1 Implement `src/ui/model.ts`
     - Types `Cell { formula; note }`, `Sheet`, `Mode`; Cell_Address parse and format (A–Z, 1–99); `moveCursor(address, direction)` clamped to A1..Z99; `scrollViewport(viewport, cursor)` keeping the cursor visible with the default viewport A–H × 1–20; `nonEmptyCells(sheet): CellInput[]`
     - No React imports
     - _Requirements: 5.2, 5.3, 5.4, 6.3_
 
-  - [~] 6.2 Implement `src/ui/format.ts`
+  - [x] 6.2 Implement `src/ui/format.ts`
     - `SPOOKY_PREFIX` = `👻 The spirits reject this formula: `; `cellSummary(result | undefined)` → `sharpe.toFixed(2)`, `ERR`, or `''`; `errorText(message)`; `displayMode(mode, recalcInFlight)` returning `WAIT` while a recalc is in flight; `statusText` taking a plain input struct (cursor, formula, note, display mode, message, cursor result) so `format.ts` does not depend on `reducer.ts`; metric formatters for Sharpe, annual return, turnover, and max drawdown
     - _Requirements: 4.2, 5.5, 5.7, 5.8, 8.1, 8.3, 9.1_
 
-  - [~] 6.3 Implement `src/ui/functions.ts`
+  - [x] 6.3 Implement `src/ui/functions.ts`
     - `FUNCTION_REFERENCE`: the 13 engine functions (XRANK, XZSCORE, XSCALE, SECTOR_DEMEAN, LAG, CHANGE, ROLLMEAN, ROLLSUM, ROLLSTD, ROLLRANK, ROLLWMA, ROLLCORR, IF), each with a one-line example that uses numeric-literal windows
     - `MENU_COMMANDS` describing `/B /C /S /L /T /?` for the help view and menu prompt
     - _Requirements: 7.1, 7.10_
@@ -189,7 +200,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
 
   - [~] 6.8 Write unit tests in `tests/ui/model.test.ts` and `tests/ui/functions.test.ts`
     - Model: address round trip, clamping at A1 and Z99, viewport scrolling at each edge, `nonEmptyCells` skips whitespace formulas, `initialSheet` with and without a saved sheet
-    - Functions: exactly the 13 names, and every example parses with `parse` from `src/engine/parser.ts`
+    - Functions: exactly the 13 names plus `max` and `min` (added by task 6.0), and every example parses with `parse` from `src/engine/parser.ts`
     - _Requirements: 5.2, 5.3, 5.4, 7.10, 11.1, 11.2_
 
   - [~] 6.9 Write property test for sheet serialization in `tests/ui/storage.prop.test.ts`
@@ -349,7 +360,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
 
   - [~] 12.4 Update `README.md`
     - Add a screenshot placeholder
-    - Add a formula reference: every data field (`open`, `high`, `low`, `close`, `volume`, `vwap`, `returns`, `sector`) with a one-line example, a note that `vwap` is the typical price `(high + low + close) / 3` and not a true volume-weighted price, every operator (`+ - * /`, comparisons `< > <= >= ==`, unary `-`, `abs sign log sqrt`, `max min`) with an example, and all 13 Function_Reference entries with the same examples as `src/ui/functions.ts`
+    - Add a formula reference: every data field (`open`, `high`, `low`, `close`, `volume`, `vwap`, `returns`, `sector`) with a one-line example, a note that `vwap` is the typical price `(high + low + close) / 3` and not a true volume-weighted price, every operator (`+ - * /`, comparisons `< > <= >= ==`, unary `-`, `abs sign log sqrt`, `max min`) with an example (`max` and `min` use function-call form, `max(close, open)` and `min(close, open)`), and all Function_Reference entries (the 13 functions plus `max` and `min`) with the same examples as `src/ui/functions.ts`
     - Add the keyboard flow and the `/B /C /S /L /T /?` commands
     - _Requirements: 12.3_
 
@@ -389,27 +400,28 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     { "id": 9, "tasks": ["4.7"] },
     { "id": 10, "tasks": ["4.8"] },
     { "id": 11, "tasks": ["5"] },
-    { "id": 12, "tasks": ["6.1", "6.2", "6.3"] },
-    { "id": 13, "tasks": ["6.4", "6.5", "6.6"] },
-    { "id": 14, "tasks": ["6.7", "6.8", "6.9", "6.10", "7.1"] },
-    { "id": 15, "tasks": ["7.2", "7.3"] },
-    { "id": 16, "tasks": ["7.4"] },
-    { "id": 17, "tasks": ["7.5"] },
-    { "id": 18, "tasks": ["7.6"] },
-    { "id": 19, "tasks": ["7.7"] },
-    { "id": 20, "tasks": ["7.8"] },
-    { "id": 21, "tasks": ["7.9"] },
-    { "id": 22, "tasks": ["7.10"] },
-    { "id": 23, "tasks": ["7.11"] },
-    { "id": 24, "tasks": ["7.12"] },
-    { "id": 25, "tasks": ["8"] },
-    { "id": 26, "tasks": ["9.1", "9.4", "9.5", "9.6", "9.7", "10.1", "10.2"] },
-    { "id": 27, "tasks": ["9.2", "9.3", "9.8"] },
-    { "id": 28, "tasks": ["10.3"] },
-    { "id": 29, "tasks": ["10.4"] },
-    { "id": 30, "tasks": ["11"] },
-    { "id": 31, "tasks": ["12.1", "12.2", "12.3", "12.4"] },
-    { "id": 32, "tasks": ["13"] }
+    { "id": 12, "tasks": ["6.0"] },
+    { "id": 13, "tasks": ["6.1", "6.2", "6.3"] },
+    { "id": 14, "tasks": ["6.4", "6.5", "6.6"] },
+    { "id": 15, "tasks": ["6.7", "6.8", "6.9", "6.10", "7.1"] },
+    { "id": 16, "tasks": ["7.2", "7.3"] },
+    { "id": 17, "tasks": ["7.4"] },
+    { "id": 18, "tasks": ["7.5"] },
+    { "id": 19, "tasks": ["7.6"] },
+    { "id": 20, "tasks": ["7.7"] },
+    { "id": 21, "tasks": ["7.8"] },
+    { "id": 22, "tasks": ["7.9"] },
+    { "id": 23, "tasks": ["7.10"] },
+    { "id": 24, "tasks": ["7.11"] },
+    { "id": 25, "tasks": ["7.12"] },
+    { "id": 26, "tasks": ["8"] },
+    { "id": 27, "tasks": ["9.1", "9.4", "9.5", "9.6", "9.7", "10.1", "10.2"] },
+    { "id": 28, "tasks": ["9.2", "9.3", "9.8"] },
+    { "id": 29, "tasks": ["10.3"] },
+    { "id": 30, "tasks": ["10.4"] },
+    { "id": 31, "tasks": ["11"] },
+    { "id": 32, "tasks": ["12.1", "12.2", "12.3", "12.4"] },
+    { "id": 33, "tasks": ["13"] }
   ]
 }
 ```

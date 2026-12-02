@@ -422,6 +422,11 @@
         "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796208021633
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208168175
       }
     ],
     "6.1 Implement `src/ui/model.ts`": [
@@ -429,6 +434,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225562
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208178209
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208408968
       }
     ],
     "6.2 Implement `src/ui/format.ts`": [
@@ -436,6 +451,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225684
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208178734
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208409125
       }
     ],
     "6.3 Implement `src/ui/functions.ts`": [
@@ -443,6 +468,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225788
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208180152
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208409273
       }
     ],
     "6.4 Implement `src/ui/demo.ts` and add `initialSheet(saved)` to `src/ui/model.ts`": [
@@ -730,6 +765,18 @@
         "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796208006380
+      }
+    ],
+    "6.0 Fix max/min parsing (user-approved engine change)": [
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208809321
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209047248
       }
     ]
   }
