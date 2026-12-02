@@ -20,6 +20,7 @@ import {
   DEFAULT_VIEWPORT,
   SAVED_SHEET_MESSAGE,
   isEmptyFormula,
+  isValidAddress,
   moveCursor,
   nonEmptyCells,
   scrollViewport,
@@ -55,11 +56,24 @@ export interface UiState {
   tickers: string[];
   /** Reason from `loadError`, or null. Once set, recalcs can never be answered. */
   loadFailure: string | null;
+  /**
+   * A `responseReceived` matching `latestRequestId` has arrived since startup
+   * (8.6, 8.7). Stored rather than derived from `results`, because an empty
+   * sheet's first response has no results. Never reset once true.
+   */
+  firstResultReceived: boolean;
 }
 
 export type UiAction =
   /** A single key press, as `KeyboardEvent.key` (e.g. `ArrowUp`, `Enter`, `Escape`, `Backspace`, `a`). */
   | { type: 'key'; key: string }
+  /** A click on a Grid data cell; `address` is validated here, not in the Grid (5.9–5.11). */
+  | { type: 'select'; address: string }
+  /**
+   * Inserted_Text (6.8–6.11): clipboard text from a paste, or a multi-code-point
+   * non-ASCII keydown `key`. Normalised here with `normalizeInsertedText`.
+   */
+  | { type: 'insertText'; text: string }
   | { type: 'responseReceived'; response: RecalcResponse }
   | { type: 'loadComplete'; dates: string[]; tickers: string[] }
   | { type: 'loadError'; reason: string }
@@ -116,6 +130,87 @@ export function isPrintable(key: string): boolean {
   return code !== undefined && code >= 0x20 && code !== 0x7f && !(code >= 0x80 && code < 0xa0);
 }
 
+/** A control code point removed by `normalizeInsertedText`: C0, DEL, or C1. */
+function isControlCodePoint(code: number): boolean {
+  return code <= 0x1f || (code >= 0x7f && code <= 0x9f);
+}
+
+/**
+ * Normalised_Text (6.9–6.11): each line break (`\r\n`, `\n`, `\r`; `\r\n`
+ * counts once) and each tab becomes one space, then every other control
+ * character (U+0000–U+001F, U+007F, U+0080–U+009F) is removed. Runs of spaces
+ * are kept. Every code point of the result passes `isPrintable`.
+ */
+export function normalizeInsertedText(text: string): string {
+  let out = '';
+  const chars = Array.from(text);
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (ch === '\r') {
+      if (chars[i + 1] === '\n') i++;
+      out += ' ';
+    } else if (ch === '\n' || ch === '\t') {
+      out += ' ';
+    } else {
+      const code = ch.codePointAt(0);
+      if (code !== undefined && !isControlCodePoint(code)) out += ch;
+    }
+  }
+  return out;
+}
+
+/** The parts of a `keydown` event that decide where it goes. */
+export interface KeyDownInput {
+  key: string;
+  ctrlKey: boolean;
+  metaKey: boolean;
+  altKey: boolean;
+  /** `event.getModifierState('AltGraph')`; AltGr is often reported as Ctrl+Alt. */
+  altGraph: boolean;
+  isComposing: boolean;
+}
+
+/** Where a keydown goes: a reducer `key`, an `insertText`, or nowhere (default not prevented). */
+export type KeyRoute = { kind: 'key'; key: string } | { kind: 'text'; text: string } | { kind: 'ignore' };
+
+const NAMED_REDUCER_KEYS: ReadonlySet<string> = new Set([
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  'Enter',
+  'Escape',
+  'Backspace',
+]);
+
+const IGNORED_KEYS: ReadonlySet<string> = new Set(['Process', 'Unidentified', 'Dead']);
+
+/**
+ * Keydown routing (6.8, 6.12, 6.13). Rules, in order:
+ * 1. Meta, or Ctrl/Alt without AltGraph → ignore (Ctrl+V / Cmd+V then fire `paste`).
+ * 2. Composing, or `Process` / `Unidentified` / `Dead` → ignore.
+ * 3. Arrow, Enter, Escape, Backspace, or one printable code point → key.
+ * 4. Two or more code points containing one above U+007F → text. Named
+ *    `KeyboardEvent.key` values are all ASCII, so no named key lands here.
+ * 5. Anything else (`Shift`, `Tab`, `F5`, ...) → ignore.
+ *
+ * Known limitation: live IME composition (Chinese, Japanese, Korean) and
+ * virtual keyboards that send only `Process` / `Unidentified` keydowns are not
+ * supported. A focused `<div>` gets no `input` or composition events; that
+ * needs a hidden `<input>`, which this module does not add.
+ */
+export function routeKeyDown(input: KeyDownInput): KeyRoute {
+  const { key } = input;
+  if (input.metaKey || ((input.ctrlKey || input.altKey) && !input.altGraph)) return { kind: 'ignore' };
+  if (input.isComposing || IGNORED_KEYS.has(key)) return { kind: 'ignore' };
+  if (NAMED_REDUCER_KEYS.has(key) || isPrintable(key)) return { kind: 'key', key };
+  const chars = Array.from(key);
+  if (chars.length >= 2 && chars.some((c) => (c.codePointAt(0) ?? 0) > 0x7f)) {
+    return { kind: 'text', text: key };
+  }
+  return { kind: 'ignore' };
+}
+
 /**
  * Exact keys accepted as menu commands: each MENU_KEY and its lowercase form,
  * mapped to the command. Exact lookup avoids Unicode case mapping (e.g.
@@ -156,6 +251,7 @@ export function createInitialState(input: InitialStateInput): ReducerOutput {
     dates: [],
     tickers: [],
     loadFailure: null,
+    firstResultReceived: false,
   };
   return withRecalc(base, []);
 }
@@ -290,13 +386,54 @@ function reduceKey(state: UiState, key: string): ReducerOutput {
   }
 }
 
+/**
+ * Click to select (5.9–5.11): in READY with help closed (also while a recalc
+ * is in flight) move the cursor and scroll; otherwise, or for an invalid
+ * address, change nothing so ENTRY text and menu prompts are never lost.
+ */
+function reduceSelect(state: UiState, address: string): ReducerOutput {
+  if (state.helpOpen || !isValidAddress(address)) return none(state);
+  if (state.mode !== 'READY' && state.mode !== 'WAIT') return none(state);
+  return none({ ...state, cursor: address, viewport: scrollViewport(state.viewport, address) });
+}
+
+/**
+ * Inserted_Text (6.9–6.11): READY opens ENTRY with the Normalised_Text (a
+ * leading `/` does not open the menu); ENTRY appends it, which equals typing
+ * its code points one by one. MENU, help open, or empty Normalised_Text:
+ * unchanged.
+ */
+function reduceInsertText(state: UiState, text: string): ReducerOutput {
+  if (state.helpOpen) return none(state);
+  const normalized = normalizeInsertedText(text);
+  if (normalized === '') return none(state);
+  switch (state.mode) {
+    case 'READY':
+    case 'WAIT': // never stored, but treat it as READY if it ever is
+      return none({ ...state, mode: 'ENTRY', editText: normalized });
+    case 'ENTRY':
+      return none({ ...state, editText: state.editText + normalized });
+    case 'MENU':
+      return none(state);
+  }
+}
+
 export function uiReducer(state: UiState, action: UiAction): ReducerOutput {
   switch (action.type) {
     case 'key':
       return reduceKey(state, action.key);
+    case 'select':
+      return reduceSelect(state, action.address);
+    case 'insertText':
+      return reduceInsertText(state, action.text);
     case 'responseReceived':
       if (action.response.requestId !== state.latestRequestId) return none(state);
-      return none({ ...state, results: action.response.results, recalcInFlight: false });
+      return none({
+        ...state,
+        results: action.response.results,
+        recalcInFlight: false,
+        firstResultReceived: true,
+      });
     case 'loadComplete':
       return none({ ...state, dates: action.dates, tickers: action.tickers });
     case 'loadError':

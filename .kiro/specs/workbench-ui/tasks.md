@@ -374,6 +374,48 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
 
+- [ ] 14. UI fixes: click, paste, loading message, demo E1
+  - [x] 14.1 Click to select a cell
+    - `src/ui/reducer.ts`: add the action `{ type: 'select'; address: string }` to `UiAction`. In READY (including while `recalcInFlight`, i.e. WAIT) with help closed, set `cursor = address` and `viewport = scrollViewport(viewport, address)`, no effects. An address failing `isValidAddress` from `model.ts` is a no-op. In ENTRY, MENU, or with `helpOpen`, return the state unchanged so typed text is never lost
+    - `src/ui/Grid.tsx`: add an optional `onSelect?: (address: string) => void` prop, called from `onClick` on data `<td>` cells only (no handler on the corner, column, or row headers)
+    - `src/ui/App.tsx`: pass `onSelect` to `Grid`; the handler dispatches `select` and, when `ui.helpOpen` is false, calls `rootRef.current?.focus()` so keyboard focus stays on `.rq-workbench`
+    - `src/ui/workbench.css`: `cursor: pointer` on `.rq-grid__cell`
+    - Unit tests in `tests/ui/reducer.test.ts`: READY moves the cursor and scrolls (for example `select('M30')` from A1), READY with `recalcInFlight` also moves, invalid addresses (`'a1'`, `'AA1'`, `'A100'`, `''`) are no-ops, ENTRY / MENU root / MENU confirmClear / help open leave the state unchanged and emit no effects
+    - Property test in `tests/ui/reducer.prop.test.ts`, reusing the existing `UiState` arbitrary: **Property 24: Click selects only in READY** (at least 100 runs, tagged `Feature: workbench-ui, Property 24: ...`)
+    - _Requirements: 5.9, 5.10, 5.11, 5.12; Property 24_
+
+  - [x] 14.2 Paste and non-keydown text input
+    - `src/ui/reducer.ts`: export the pure `normalizeInsertedText(text)` (`\r\n`, `\n`, `\r`, `\t` → one space each; then remove U+0000–U+001F, U+007F, U+0080–U+009F; spaces not collapsed). Add `{ type: 'insertText'; text: string }`: READY with non-empty normalised text → ENTRY with `editText` = normalised text (a leading `/` does not open the menu); ENTRY → append; MENU, help open, or empty normalised text → unchanged
+    - `src/ui/reducer.ts`: export the pure `routeKeyDown({ key, ctrlKey, metaKey, altKey, altGraph, isComposing })` returning `key` / `text` / `ignore` per the design's keydown routing rules (Ctrl/Meta without AltGraph and `Process`/`Unidentified`/`Dead`/composing → `ignore`; multi-code-point non-ASCII `key` → `text`)
+    - `src/ui/App.tsx`: use `routeKeyDown` in `onKeyDown` (dispatch `key` or `insertText`; `preventDefault()` only when the reducer consumes the input; never for Ctrl/Cmd+V). Add a `document`-level `paste` listener in a `useEffect` with cleanup: read `event.clipboardData?.getData('text/plain')`, return without dispatching when missing or empty, else `preventDefault()` and dispatch `insertText`
+    - Keep the design's limitation note: live IME composition and `Process`-only virtual keyboards are not supported without a hidden input; add no hidden input in this task
+    - Unit tests in `tests/ui/reducer.test.ts`: `insertText` in READY (replaces the cursor formula in the Edit_Line, `'/B'` opens ENTRY not MENU), in ENTRY (appends), in MENU and with help open (unchanged), normalisation (`'a\r\nb'` → `'a b'`, `'a\tb'` → `'a b'`, `'a\u0007b'` → `'ab'`, `'\n'` → `' '`, `'\u0000'` → no-op); `routeKeyDown` for Ctrl+V, Meta+V, AltGraph character, `Process`, `Unidentified`, `Dead`, composing, `'é'`, `'e\u0301'`, `Shift`, `Enter`
+    - Property test in `tests/ui/reducer.prop.test.ts`: **Property 25: Inserted text equals typing its normalised characters** (generate strings mixing printable text, `\r\n`, `\n`, `\t`, and other control characters; at least 100 runs)
+    - _Requirements: 6.8, 6.9, 6.10, 6.11, 6.12, 6.13; Property 25_
+
+  - [x] 14.3 Loading message in the Backtest_Panel
+    - `src/ui/reducer.ts`: add `firstResultReceived: boolean` to `UiState`, `false` in `createInitialState`, set to `true` only by a `responseReceived` whose `requestId` matches `latestRequestId`; nothing resets it
+    - `src/ui/BacktestPanel.tsx`: export `LOADING_MESSAGE = 'Loading 10 years × 100 stocks…'`; add a `loading: boolean` prop; when `loading` is true and `result` is undefined, render the Loading_Message in place of the empty-cell line; ok and error displays are unchanged
+    - `src/ui/App.tsx`: pass `loading={!ui.firstResultReceived && ui.loadFailure === null}`
+    - Add `firstResultReceived` to the `UiState` arbitrary in `tests/ui/reducer.prop.test.ts` and to any hand-built `UiState` in `tests/ui/reducer.test.ts`
+    - Unit tests in `tests/ui/reducer.test.ts`: `false` initially and after `loadComplete`; a stale `responseReceived` keeps it `false`; a matching one sets it `true`; a later `recalc` keeps it `true`; after `loadError` the `loading` expression is false
+    - Render test in the new `tests/ui/BacktestPanel.test.tsx` with `renderToStaticMarkup` from `react-dom/server` (as `tests/ui/StatusLine.test.tsx` does): loading (shows the Loading_Message, no empty-cell line), empty (`loading` false, shows the empty-cell line), ok (metrics and `<polyline>`, no Loading_Message), error (`SPOOKY_PREFIX` + message)
+    - _Requirements: 8.4, 8.6, 8.7_
+
+  - [x] 14.4 Replace demo cell E1
+    - `src/ui/demo.ts`: E1 = `XRANK(-ROLLSTD(returns, 20))` with Note `low-volatility tilt`; update the header comment to say references run B1 → C1 → D1 → F1 and that A1 and E1 read only data fields
+    - `design.md` already has the new demo table and reference-chain wording; change it only if the implementation differs
+    - `tests/engine/demo.test.ts` asserts neither E1's formula nor a reference count that this changes (the "beyond A1–D1" check still passes through F1); edit it only if it fails. Every demo cell must still return `ok: true` on the bundled data; report the E1 Sharpe from the `[demo] E1 ...` console line
+    - `README.md` does not list the demo cells today; update it only if a demo-cell listing exists when the task runs
+    - _Requirements: 11.3, 11.4, 11.5, 11.6, 11.7_
+
+  - [-] 14.5 Checkpoint: build, test, and commit the UI fixes
+    - Run `npm run build` (zero errors) and `npm test`; the only allowed failures are the Known_Perf_Failures in `tests/engine/performance.test.ts`; report their count and list any other failing test by name
+    - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
+    - Stage with `git add src tests .kiro public README.md` (never `git add -A`) and commit once with message `workbench-ui: click to select, paste, loading message, demo E1`. Do NOT push
+    - Ensure all tests pass, ask the user if questions arise.
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
+
 ## Notes
 
 - All tasks are required; there are no optional sub-tasks. Property tests are required as requested.
@@ -382,6 +424,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
 - Every checkpoint pushes after its commit. A failed push stops the plan for a report; force-push is never used.
 - Demo cell F1 = `ROLLCORR(D1, returns, 20)` uses same-day returns without look-ahead, because `backtest` applies `weights[t]` to `returns[t+1]`.
 - Each task references requirement clauses for traceability; each property sub-task names its design property.
+- Task 14 bundles each fix with its tests (the user asked for one leaf task per fix). Tasks 14.1–14.3 all edit `src/ui/reducer.ts`, `src/ui/App.tsx`, and the reducer test files, so they run in sequence; 14.4 touches only the demo files and runs alongside 14.1. Unlike the wave checkpoints, the 14.5 checkpoint does not push.
 
 ## Task Dependency Graph
 
@@ -421,7 +464,11 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     { "id": 30, "tasks": ["10.4"] },
     { "id": 31, "tasks": ["11"] },
     { "id": 32, "tasks": ["12.1", "12.2", "12.3", "12.4"] },
-    { "id": 33, "tasks": ["13"] }
+    { "id": 33, "tasks": ["13"] },
+    { "id": 34, "tasks": ["14.1", "14.4"] },
+    { "id": 35, "tasks": ["14.2"] },
+    { "id": 36, "tasks": ["14.3"] },
+    { "id": 37, "tasks": ["14.5"] }
   ]
 }
 ```

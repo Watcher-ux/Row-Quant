@@ -2,14 +2,21 @@
  * Property-based tests for the Workbench UI reducer (src/ui/reducer.ts) using fast-check.
  *
  * The generators at the top of this file are shared by every reducer property
- * (Properties 10-18, 22, 23): addresses, sheets, keys, actions, and reachable
+ * (Properties 10-18, 22-25): addresses, sheets, keys, actions, and reachable
  * UiStates built from `createInitialState` plus a random action history.
  */
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
-import { createInitialState, uiReducer, MENU_KEYS, CLEAR_PROMPT, unknownCommandMessage } from '../../src/ui/reducer.js';
+import {
+  createInitialState,
+  normalizeInsertedText,
+  uiReducer,
+  MENU_KEYS,
+  CLEAR_PROMPT,
+  unknownCommandMessage,
+} from '../../src/ui/reducer.js';
 import type { Effect, UiAction, UiState } from '../../src/ui/reducer.js';
-import { isValidAddress, isVisible, moveCursor, nonEmptyCells, parseAddress } from '../../src/ui/model.js';
+import { isValidAddress, isVisible, moveCursor, nonEmptyCells, parseAddress, scrollViewport } from '../../src/ui/model.js';
 import type { Direction, Sheet } from '../../src/ui/model.js';
 import { displayMode } from '../../src/ui/format.js';
 import type { CellResult } from '../../src/engine/protocol.js';
@@ -127,10 +134,19 @@ const externalActionArb: fc.Arbitrary<UiAction> = fc.oneof(
   fc.boolean().map((enabled): UiAction => ({ type: 'crtPrefLoaded', enabled })),
 );
 
+/** A click on a Grid cell: usually a valid address, sometimes an invalid string. */
+const selectActionArb: fc.Arbitrary<UiAction> = fc
+  .oneof(
+    { arbitrary: addressArb, weight: 4 },
+    { arbitrary: fc.oneof(fc.constantFrom('a1', 'AA1', 'A100', 'A0', ''), fc.string({ maxLength: 4 })), weight: 1 },
+  )
+  .map((address): UiAction => ({ type: 'select', address }));
+
 /** Any action, mostly keys. */
 const actionArb: fc.Arbitrary<UiAction> = fc.oneof(
   { arbitrary: keyActionArb, weight: 8 },
   { arbitrary: externalActionArb, weight: 2 },
+  { arbitrary: selectActionArb, weight: 1 },
 );
 
 /** Apply actions in order, collecting every emitted effect. */
@@ -785,4 +801,90 @@ describe('uiReducer properties', () => {
       { numRuns: NUM_RUNS },
     );
   });
+
+  // Feature: workbench-ui, Property 24: Click selects only in READY
+  // **Validates: Requirements 5.9, 5.10**
+  it('Property 24: select moves the cursor (and only the cursor and viewport) in READY with help closed, in flight or not; otherwise the state is unchanged; never any effects', () => {
+    let selected = 0;
+    let selectedInFlight = 0;
+    let ignored = 0;
+
+    fc.assert(
+      fc.property(reachableStateArb, addressArb, (before, address) => {
+        const { state, effects } = uiReducer(before, { type: 'select', address });
+        expect(effects).toEqual([]);
+
+        if (before.mode === 'READY' && !before.helpOpen) {
+          selected++;
+          if (before.recalcInFlight) selectedInFlight++;
+          expect(state.cursor).toBe(address);
+          expect(state.viewport).toEqual(scrollViewport(before.viewport, address));
+          expect(isVisible(state.viewport, state.cursor)).toBe(true);
+          expect({ ...state, cursor: before.cursor, viewport: before.viewport }).toEqual(before);
+        } else {
+          ignored++;
+          expect(state).toBe(before);
+        }
+      }),
+      { numRuns: NUM_RUNS },
+    );
+
+    // Both branches, and the WAIT case of the READY branch, must be exercised.
+    expect(selected).toBeGreaterThan(NUM_RUNS / 10);
+    expect(selectedInFlight).toBeGreaterThan(0);
+    expect(ignored).toBeGreaterThan(NUM_RUNS / 10);
+  }, 30_000);
+
+  // Feature: workbench-ui, Property 25: Inserted text equals typing its normalised characters
+  // **Validates: Requirements 6.10, 6.11**
+  it('Property 25: in ENTRY, insertText(t) gives the same state and effects as typing each code point of normalizeInsertedText(t); empty normalised text changes nothing', () => {
+    /** ENTRY states: a READY state, then Enter (cursor formula) or a printable key, then a few more keys. */
+    const entryStateArb: fc.Arbitrary<UiState> = fc
+      .tuple(
+        readyStateArb,
+        fc.oneof(fc.constant('Enter'), printableCharArb.filter((c) => c !== '/')),
+        fc.array(fc.oneof(printableCharArb, fc.constant('Backspace')), { maxLength: 5 }),
+      )
+      .map(([ready, opener, typed]) =>
+        runActions(ready, [opener, ...typed].map((key): UiAction => ({ type: 'key', key }))).state,
+      );
+
+    /** Text mixing printable characters, line breaks, tabs, and other control characters. */
+    const pieceArb: fc.Arbitrary<string> = fc.oneof(
+      { arbitrary: printableCharArb, weight: 5 },
+      { arbitrary: fc.constantFrom('\r\n', '\n', '\r', '\t'), weight: 2 },
+      {
+        arbitrary: fc.oneof(fc.integer({ min: 0, max: 0x1f }), fc.integer({ min: 0x7f, max: 0x9f })).map((c) => String.fromCodePoint(c)),
+        weight: 2,
+      },
+      { arbitrary: fc.string({ maxLength: 4 }), weight: 1 },
+    );
+    const textArb: fc.Arbitrary<string> = fc.array(pieceArb, { maxLength: 20 }).map((parts) => parts.join(''));
+
+    let emptyCases = 0;
+
+    fc.assert(
+      fc.property(entryStateArb, textArb, (before, text) => {
+        expect(before.mode).toBe('ENTRY');
+        const normalized = normalizeInsertedText(text);
+        const inserted = uiReducer(before, { type: 'insertText', text });
+        const typed = runActions(
+          before,
+          Array.from(normalized).map((key): UiAction => ({ type: 'key', key })),
+        );
+
+        expect(inserted.effects).toEqual(typed.effects);
+        expect(inserted.effects).toEqual([]);
+        expect(inserted.state).toEqual(typed.state);
+        expect(inserted.state.editText).toBe(before.editText + normalized);
+        if (normalized === '') {
+          emptyCases++;
+          expect(inserted.state).toBe(before);
+        }
+      }),
+      { numRuns: NUM_RUNS },
+    );
+
+    expect(emptyCases).toBeGreaterThan(0);
+  }, 30_000);
 });

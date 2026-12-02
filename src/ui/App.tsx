@@ -11,7 +11,10 @@
  *   the engine only through `protocol.ts` messages. If StrictMode remounts and
  *   a new worker is created, the latest RecalcRequest is re-sent to it (the
  *   request id is unchanged, so the reducer still accepts the answer).
- * - Keyboard: one `keydown` listener on the focused `.rq-workbench` root.
+ * - Keyboard: one `keydown` listener on the focused `.rq-workbench` root,
+ *   routed by `routeKeyDown`, plus a `document`-level `paste` listener that
+ *   dispatches `insertText`. Live IME composition and `Process`-only virtual
+ *   keyboards are not supported (no hidden input).
  */
 import { useEffect, useReducer, useRef, type KeyboardEvent, type ReactElement } from 'react';
 import type { RecalcRequest, WorkerInbound, WorkerOutbound } from '../engine/protocol.js';
@@ -22,7 +25,7 @@ import { ErrorBoundary } from './ErrorBoundary.js';
 import { Grid } from './Grid.js';
 import { HelpView } from './HelpView.js';
 import { initialSheet } from './model.js';
-import { createInitialState, isPrintable, uiReducer } from './reducer.js';
+import { createInitialState, routeKeyDown, uiReducer } from './reducer.js';
 import type { Effect, UiAction, UiState } from './reducer.js';
 import { StatusLine } from './StatusLine.js';
 import { loadCrtPref, loadSheet, saveCrtPref, saveSheet } from './storage.js';
@@ -89,23 +92,14 @@ function initAppState(): AppState {
   return { ui, ...enqueue([], 1, effects) };
 }
 
-/** Keys of arrow navigation; let through while help is open so its body scrolls. */
-const ARROW_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
-const CONTROL_KEYS = new Set(['Enter', 'Escape', 'Backspace']);
-
 /**
- * Keys forwarded to the reducer. Modifier-only and function keys (`Shift`,
- * `Tab`, `F5`, ...) are not, so pressing Shift to type `?` in the menu does
- * not count as an unknown command.
+ * True when the reducer acts on a routed `key` in `ui`, so the browser default
+ * must be suppressed. While help is open only Escape is consumed, so arrows
+ * and other keys keep scrolling the help body.
  */
-function isReducerKey(key: string): boolean {
-  return ARROW_KEYS.has(key) || CONTROL_KEYS.has(key) || isPrintable(key);
-}
-
-/** True when the reducer acts on `key` in `ui`, so the browser default must be suppressed. */
 function reducerConsumes(ui: UiState, key: string): boolean {
   if (ui.helpOpen) return key === 'Escape';
-  return isReducerKey(key);
+  return true;
 }
 
 function workerErrorReason(event: Event): string {
@@ -225,12 +219,62 @@ export function App(): ReactElement {
     if (!ui.helpOpen) rootRef.current?.focus();
   }, [ui.helpOpen]);
 
+  // Paste (6.8): a focused non-editable <div> does not reliably receive
+  // `paste`, so listen on the document. Only while focus is on the Workbench
+  // (or nowhere, i.e. on body); the reducer decides by mode, so the listener
+  // needs no UI state and `dispatch` is stable.
+  useEffect(() => {
+    function onPaste(event: ClipboardEvent): void {
+      const active = document.activeElement;
+      const root = rootRef.current;
+      const focused = active === null || active === document.body || (root !== null && root.contains(active));
+      if (!focused) return;
+      const text = event.clipboardData?.getData('text/plain');
+      if (text === undefined || text === '') return;
+      event.preventDefault();
+      dispatch({ type: 'insertText', text });
+    }
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+  }, []);
+
+  /**
+   * Keydown (6.8, 6.12, 6.13) via `routeKeyDown`. Ignored input (Ctrl/Cmd/Alt
+   * combos such as Ctrl+V, `Process`, `Unidentified`, `Dead`, composing,
+   * Shift, Tab, ...) is neither prevented nor dispatched. Live IME composition
+   * is a known limitation (see `routeKeyDown`).
+   */
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
-    const altGraph = event.getModifierState('AltGraph');
-    if (event.metaKey || ((event.ctrlKey || event.altKey) && !altGraph)) return;
-    if (event.nativeEvent.isComposing || !isReducerKey(event.key)) return;
-    if (reducerConsumes(ui, event.key)) event.preventDefault();
-    dispatch({ type: 'key', key: event.key });
+    const route = routeKeyDown({
+      key: event.key,
+      ctrlKey: event.ctrlKey,
+      metaKey: event.metaKey,
+      altKey: event.altKey,
+      altGraph: event.getModifierState('AltGraph'),
+      isComposing: event.nativeEvent.isComposing,
+    });
+    switch (route.kind) {
+      case 'ignore':
+        return;
+      case 'key':
+        if (reducerConsumes(ui, route.key)) event.preventDefault();
+        dispatch({ type: 'key', key: route.key });
+        return;
+      case 'text':
+        if (!ui.helpOpen) event.preventDefault();
+        dispatch({ type: 'insertText', text: route.text });
+        return;
+    }
+  }
+
+  /**
+   * Click on a Grid data cell (5.9–5.12). The reducer ignores it outside READY
+   * or while help is open. Focus goes back to the root so arrow keys and typing
+   * keep working; while help is open the HelpView keeps focus for scrolling.
+   */
+  function onSelect(address: string): void {
+    dispatch({ type: 'select', address });
+    if (!ui.helpOpen) rootRef.current?.focus();
   }
 
   const cell = ui.sheet[ui.cursor];
@@ -255,7 +299,13 @@ export function App(): ReactElement {
       <div className="rq-workbench__main">
         <div className="rq-workbench__grid">
           <ErrorBoundary resetKey={ui.cursor}>
-            <Grid sheet={ui.sheet} results={ui.results} cursor={ui.cursor} viewport={ui.viewport} />
+            <Grid
+              sheet={ui.sheet}
+              results={ui.results}
+              cursor={ui.cursor}
+              viewport={ui.viewport}
+              onSelect={onSelect}
+            />
           </ErrorBoundary>
         </div>
         <div className="rq-workbench__panel">
@@ -264,6 +314,7 @@ export function App(): ReactElement {
               result={result}
               address={ui.cursor}
               dates={ui.dates.length > 0 ? ui.dates : undefined}
+              loading={!ui.firstResultReceived && ui.loadFailure === null}
             />
           </ErrorBoundary>
         </div>

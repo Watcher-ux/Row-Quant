@@ -9,6 +9,9 @@ import {
   NO_SAVED_SHEET_MESSAGE,
   unknownCommandMessage,
   loadErrorMessage,
+  normalizeInsertedText,
+  routeKeyDown,
+  type KeyDownInput,
   type UiState,
   type UiAction,
   type Effect,
@@ -452,5 +455,258 @@ describe('worker messages (4.2, 4.11, 5.8)', () => {
     expect(state.recalcInFlight).toBe(true);
     expect(displayMode(state.mode, state.recalcInFlight)).toBe('WAIT');
     expect(effects).toEqual([]);
+  });
+});
+
+describe('click to select (5.9–5.11)', () => {
+  function select(address: string): UiAction {
+    return { type: 'select', address };
+  }
+
+  it('READY: moves the cursor to the clicked cell, scrolls, and emits nothing', () => {
+    const s = ready();
+    const { state, effects } = uiReducer(s, select('M30'));
+    expect(state.cursor).toBe('M30');
+    expect(state.viewport).toEqual({ col0: 5, row0: 10, cols: 8, rows: 20 });
+    expect(effects).toEqual([]);
+    expect(state.mode).toBe('READY');
+    expect({ ...state, cursor: s.cursor, viewport: s.viewport }).toEqual(s);
+  });
+
+  it('READY: a visible cell keeps the viewport', () => {
+    const { state } = uiReducer(ready(), select('C5'));
+    expect(state.cursor).toBe('C5');
+    expect(state.viewport).toEqual(DEFAULT_VIEWPORT);
+  });
+
+  it('READY with a recalc in flight (WAIT) also moves, keeping the request outstanding', () => {
+    const s = createInitialState({ sheet: SHEET, message: '', crtEnabled: false }).state;
+    expect(displayMode(s.mode, s.recalcInFlight)).toBe('WAIT');
+    const { state, effects } = uiReducer(s, select('B2'));
+    expect(state.cursor).toBe('B2');
+    expect(state.recalcInFlight).toBe(true);
+    expect(state.latestRequestId).toBe(s.latestRequestId);
+    expect(effects).toEqual([]);
+  });
+
+  it.each(['a1', 'AA1', 'A100', 'A0', 'A01', ''])('invalid address %j is a no-op', (addr) => {
+    const s = ready(SHEET, { cursor: 'C3' });
+    const out = uiReducer(s, select(addr));
+    expect(out.state).toBe(s);
+    expect(out.effects).toEqual([]);
+  });
+
+  it('ENTRY: unchanged, so the typed text is kept', () => {
+    const s = keys(ready(), ['x', 'y']).state;
+    expect(s.mode).toBe('ENTRY');
+    const out = uiReducer(s, select('D4'));
+    expect(out.state).toBe(s);
+    expect(out.state.editText).toBe('xy');
+    expect(out.effects).toEqual([]);
+  });
+
+  it('MENU root: unchanged', () => {
+    const s = keys(ready(), ['/']).state;
+    expect(s.menu).toEqual({ stage: 'root' });
+    const out = uiReducer(s, select('D4'));
+    expect(out.state).toBe(s);
+    expect(out.effects).toEqual([]);
+  });
+
+  it('MENU confirmClear: unchanged', () => {
+    const s = keys(ready(), ['/', 'C']).state;
+    expect(s.menu).toEqual({ stage: 'confirmClear' });
+    const out = uiReducer(s, select('D4'));
+    expect(out.state).toBe(s);
+    expect(out.effects).toEqual([]);
+  });
+
+  it('help open: unchanged', () => {
+    const s = keys(ready(), ['/', '?']).state;
+    expect(s.helpOpen).toBe(true);
+    const out = uiReducer(s, select('D4'));
+    expect(out.state).toBe(s);
+    expect(out.effects).toEqual([]);
+  });
+});
+
+describe('normalizeInsertedText (6.9–6.11)', () => {
+  it.each([
+    ['a\r\nb', 'a b'],
+    ['a\nb', 'a b'],
+    ['a\rb', 'a b'],
+    ['a\tb', 'a b'],
+    ['a\u0007b', 'ab'],
+    ['a\u007fb\u0085c\u009fd', 'abcd'],
+    ['\n', ' '],
+    ['\r\n\r\n', '  '],
+    ['a  b', 'a  b'],
+    ['\u0000', ''],
+    ['', ''],
+    ['é\u{1F47B}', 'é\u{1F47B}'],
+  ])('%j -> %j', (input, expected) => {
+    expect(normalizeInsertedText(input)).toBe(expected);
+  });
+});
+
+describe('insertText (6.9–6.11)', () => {
+  function insert(text: string): UiAction {
+    return { type: 'insertText', text };
+  }
+
+  it('READY: opens ENTRY with the normalised text, replacing the cursor formula', () => {
+    const s = ready();
+    expect(s.sheet[s.cursor]?.formula).toBe('close');
+    const { state, effects } = uiReducer(s, insert('XRANK(\r\nclose)'));
+    expect(state.mode).toBe('ENTRY');
+    expect(state.editText).toBe('XRANK( close)');
+    expect(state.sheet).toBe(s.sheet);
+    expect(effects).toEqual([]);
+  });
+
+  it("READY: '/B' opens ENTRY, not the menu", () => {
+    const { state, effects } = uiReducer(ready(), insert('/B'));
+    expect(state.mode).toBe('ENTRY');
+    expect(state.menu).toBeNull();
+    expect(state.editText).toBe('/B');
+    expect(effects).toEqual([]);
+  });
+
+  it('READY with a recalc in flight (WAIT) also opens ENTRY', () => {
+    const s = createInitialState({ sheet: SHEET, message: '', crtEnabled: false }).state;
+    expect(s.recalcInFlight).toBe(true);
+    const { state } = uiReducer(s, insert('abc'));
+    expect(state.mode).toBe('ENTRY');
+    expect(state.editText).toBe('abc');
+  });
+
+  it('ENTRY: appends the normalised text', () => {
+    const s = keys(ready(), ['x']).state;
+    const { state, effects } = uiReducer(s, insert('\tyz'));
+    expect(state.mode).toBe('ENTRY');
+    expect(state.editText).toBe('x yz');
+    expect(effects).toEqual([]);
+  });
+
+  it.each(['\u0000', '', '\u0007\u001b'])('empty normalised text %j leaves the state unchanged', (text) => {
+    for (const s of [ready(), keys(ready(), ['x']).state]) {
+      const out = uiReducer(s, insert(text));
+      expect(out.state).toBe(s);
+      expect(out.effects).toEqual([]);
+    }
+  });
+
+  it('MENU root and confirmClear: unchanged', () => {
+    for (const s of [keys(ready(), ['/']).state, keys(ready(), ['/', 'C']).state]) {
+      const out = uiReducer(s, insert('abc'));
+      expect(out.state).toBe(s);
+      expect(out.effects).toEqual([]);
+    }
+  });
+
+  it('help open: unchanged', () => {
+    const s = keys(ready(), ['/', '?']).state;
+    expect(s.helpOpen).toBe(true);
+    const out = uiReducer(s, insert('abc'));
+    expect(out.state).toBe(s);
+    expect(out.effects).toEqual([]);
+  });
+});
+
+describe('routeKeyDown (6.8, 6.12, 6.13)', () => {
+  function down(k: string, mods: Partial<Omit<KeyDownInput, 'key'>> = {}): KeyDownInput {
+    return { key: k, ctrlKey: false, metaKey: false, altKey: false, altGraph: false, isComposing: false, ...mods };
+  }
+
+  it('Ctrl+V and Meta+V are ignored (the browser then fires paste)', () => {
+    expect(routeKeyDown(down('v', { ctrlKey: true }))).toEqual({ kind: 'ignore' });
+    expect(routeKeyDown(down('V', { ctrlKey: true }))).toEqual({ kind: 'ignore' });
+    expect(routeKeyDown(down('v', { metaKey: true }))).toEqual({ kind: 'ignore' });
+  });
+
+  it('Alt and Ctrl combos without AltGraph are ignored, including named keys', () => {
+    expect(routeKeyDown(down('a', { altKey: true }))).toEqual({ kind: 'ignore' });
+    expect(routeKeyDown(down('Enter', { ctrlKey: true }))).toEqual({ kind: 'ignore' });
+    expect(routeKeyDown(down('ArrowUp', { altKey: true }))).toEqual({ kind: 'ignore' });
+  });
+
+  it('an AltGraph character (reported as Ctrl+Alt) is a key; Meta still wins', () => {
+    expect(routeKeyDown(down('@', { ctrlKey: true, altKey: true, altGraph: true }))).toEqual({ kind: 'key', key: '@' });
+    expect(routeKeyDown(down('€', { altGraph: true }))).toEqual({ kind: 'key', key: '€' });
+    expect(routeKeyDown(down('@', { metaKey: true, altGraph: true }))).toEqual({ kind: 'ignore' });
+  });
+
+  it.each(['Process', 'Unidentified', 'Dead'])('%s is ignored', (k) => {
+    expect(routeKeyDown(down(k))).toEqual({ kind: 'ignore' });
+  });
+
+  it('keys during composition are ignored', () => {
+    expect(routeKeyDown(down('a', { isComposing: true }))).toEqual({ kind: 'ignore' });
+    expect(routeKeyDown(down('Enter', { isComposing: true }))).toEqual({ kind: 'ignore' });
+  });
+
+  it("single code points ('é', astral) are keys", () => {
+    expect(routeKeyDown(down('é'))).toEqual({ kind: 'key', key: 'é' });
+    expect(routeKeyDown(down('\u{1F47B}'))).toEqual({ kind: 'key', key: '\u{1F47B}' });
+    expect(routeKeyDown(down('a'))).toEqual({ kind: 'key', key: 'a' });
+  });
+
+  it("a multi-code-point non-ASCII key ('e\\u0301') is text", () => {
+    expect(routeKeyDown(down('e\u0301'))).toEqual({ kind: 'text', text: 'e\u0301' });
+    expect(routeKeyDown(down('日本'))).toEqual({ kind: 'text', text: '日本' });
+  });
+
+  it.each(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Escape', 'Backspace'])('%s is a key', (k) => {
+    expect(routeKeyDown(down(k))).toEqual({ kind: 'key', key: k });
+  });
+
+  it.each(['Shift', 'Tab', 'F5', 'Home', 'Control', 'constructor'])('%s is ignored', (k) => {
+    expect(routeKeyDown(down(k))).toEqual({ kind: 'ignore' });
+  });
+});
+
+describe('firstResultReceived and the Loading_Message (8.6, 8.7)', () => {
+  /** The `loading` prop App passes to BacktestPanel. */
+  const loading = (s: UiState): boolean => !s.firstResultReceived && s.loadFailure === null;
+  const init = (): UiState => createInitialState({ sheet: SHEET, message: '', crtEnabled: false }).state;
+
+  it('is false initially and after loadComplete, so the Loading_Message shows', () => {
+    const s0 = init();
+    expect(s0.firstResultReceived).toBe(false);
+    expect(loading(s0)).toBe(true);
+    const s1 = uiReducer(s0, { type: 'loadComplete', dates: ['2020-01-02'], tickers: ['AAPL'] }).state;
+    expect(s1.firstResultReceived).toBe(false);
+    expect(loading(s1)).toBe(true);
+  });
+
+  it('a stale response keeps it false; the matching one sets it true', () => {
+    // Commit a formula before the startup recalc (id 1) is answered: id 2 is now latest.
+    const { state: s } = keys(init(), ['x', 'Enter']);
+    expect(s.latestRequestId).toBe(2);
+
+    const stale = uiReducer(s, response(1, { A1: OK })).state;
+    expect(stale.firstResultReceived).toBe(false);
+    expect(loading(stale)).toBe(true);
+
+    const fresh = uiReducer(stale, response(2, {})).state;
+    expect(fresh.firstResultReceived).toBe(true);
+    expect(loading(fresh)).toBe(false);
+  });
+
+  it('a later recalc keeps it true, so the Loading_Message never returns', () => {
+    const answered = uiReducer(init(), response(1, {})).state;
+    expect(answered.firstResultReceived).toBe(true);
+    const { state } = keys({ ...answered, cursor: 'C1' }, ['x', 'Enter']);
+    expect(state.recalcInFlight).toBe(true);
+    expect(state.firstResultReceived).toBe(true);
+    expect(loading(state)).toBe(false);
+    // A stale answer to the earlier request does not reset it either.
+    expect(uiReducer(state, response(1, {})).state.firstResultReceived).toBe(true);
+  });
+
+  it('loadError ends loading without setting the flag', () => {
+    const s = uiReducer(init(), { type: 'loadError', reason: 'HTTP 404' }).state;
+    expect(s.firstResultReceived).toBe(false);
+    expect(loading(s)).toBe(false);
   });
 });

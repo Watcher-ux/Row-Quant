@@ -91,6 +91,14 @@
     "9.3 Write property test for chart geometry in `tests/ui/chart.prop.test.ts`": {
       "status": "passed",
       "lastRunTimestamp": 1796212457609
+    },
+    "14.1 Click to select a cell": {
+      "status": "passed",
+      "lastRunTimestamp": 1796216854942
+    },
+    "14.2 Paste and non-keydown text input": {
+      "status": "passed",
+      "lastRunTimestamp": 1796217303067
     }
   },
   "executionHistory": {
@@ -1248,6 +1256,86 @@
         "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796213199309
+      }
+    ],
+    "14.1 Click to select a cell": [
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216507267
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216525740
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216952843
+      }
+    ],
+    "14.2 Paste and non-keydown text input": [
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216507570
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216976715
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796217386966
+      }
+    ],
+    "14.3 Loading message in the Backtest_Panel": [
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216507781
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796217387462
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796217841341
+      }
+    ],
+    "14.4 Replace demo cell E1": [
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216507944
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216526109
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216953035
+      }
+    ],
+    "14.5 Checkpoint: build, test, and commit the UI fixes": [
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796216508115
+      },
+      {
+        "executionId": "ae86dbcc-f208-4972-a0a1-7e54c1bd1cc5",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796217841843
       }
     ]
   }

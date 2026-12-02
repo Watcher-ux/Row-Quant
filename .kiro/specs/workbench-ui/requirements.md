@@ -46,6 +46,9 @@ Engine facts this feature builds on (verified against the source):
 - **CRT_Effect**: The CSS scanline and flicker overlay on the Workbench.
 - **Demo_Sheet**: The predefined Sheet loaded on first visit.
 - **Function_Reference**: The list of all 13 engine functions (XRANK, XZSCORE, XSCALE, SECTOR_DEMEAN, LAG, CHANGE, ROLLMEAN, ROLLSUM, ROLLSTD, ROLLRANK, ROLLWMA, ROLLCORR, IF), each with a one-line example.
+- **Inserted_Text**: Text that reaches the UI_Reducer as one `insertText` action instead of key by key: clipboard text from a paste, or the text of a keydown whose `key` is a multi-code-point string containing a non-ASCII character.
+- **Normalised_Text**: Inserted_Text after each line break (`\r\n`, `\n`, or `\r`, with `\r\n` counted as one line break) and each tab is replaced by one space and every other control character (U+0000–U+001F, U+007F, U+0080–U+009F) is removed.
+- **Loading_Message**: The exact string `Loading 10 years × 100 stocks…` (with U+00D7 and U+2026).
 
 ## Requirements
 
@@ -125,6 +128,10 @@ Engine facts this feature builds on (verified against the source):
 6. THE Grid SHALL highlight the Cursor cell.
 7. THE Status_Line SHALL show the Cursor Cell_Address, the Cursor cell's formula, the current Mode, and the Cursor cell's Note when a Note exists.
 8. WHILE a Recalc_Request is outstanding, THE Status_Line SHALL show the Mode `WAIT`, and THE UI_Reducer SHALL keep processing arrow-key navigation.
+9. WHILE the Mode is `READY`, including while a Recalc_Request is outstanding, WHEN the user clicks a Grid data cell, THE UI_Reducer SHALL move the Cursor to that cell's Cell_Address, scroll the viewport so the Cursor is visible, and issue no side effect.
+10. WHILE the Mode is `ENTRY` or `MENU`, or WHILE the Function_Reference help view is open, WHEN the user clicks a Grid data cell, THE UI_Reducer SHALL leave the UI state unchanged.
+11. IF a select action carries a string that is not a valid Cell_Address, THEN THE UI_Reducer SHALL leave the UI state unchanged.
+12. WHEN the user clicks a Grid data cell while the help view is closed, THE Workbench SHALL keep keyboard focus on the Workbench root element; clicks on column and row headers SHALL select nothing.
 
 ### Requirement 6: Formula entry
 
@@ -139,6 +146,12 @@ Engine facts this feature builds on (verified against the source):
 5. WHEN the user commits an empty or whitespace-only Edit_Line, THE UI_Reducer SHALL make the Cursor cell empty.
 6. WHEN the user commits text beginning with `"`, THE UI_Reducer SHALL store the text as a formula and send the text to the engine unchanged, so that the cell shows the parser's error.
 7. THE UI_Reducer SHALL be a pure function under `src/ui/` and SHALL be covered by Vitest unit tests that exercise every Mode transition, with no Testing Library or jsdom.
+8. WHEN the user pastes while the Workbench has focus, THE Workbench SHALL prevent the browser default and pass the clipboard's `text/plain` content to the UI_Reducer as Inserted_Text, and SHALL neither prevent the default of the Ctrl+V or Cmd+V keydown nor pass that keydown to the UI_Reducer as a key.
+9. WHILE the Mode is `READY`, WHEN the UI_Reducer receives Inserted_Text whose Normalised_Text is non-empty, THE UI_Reducer SHALL enter Mode `ENTRY` with the Edit_Line equal to the Normalised_Text, also when the Normalised_Text begins with `/`.
+10. WHILE the Mode is `ENTRY`, WHEN the UI_Reducer receives Inserted_Text, THE UI_Reducer SHALL append the Normalised_Text to the Edit_Line, giving the same state as typing the Normalised_Text's code points one at a time.
+11. IF the Normalised_Text is empty, or the Mode is `MENU`, or the help view is open, THEN THE UI_Reducer SHALL leave the UI state unchanged on Inserted_Text.
+12. WHEN a keydown arrives with `key` equal to `Process`, `Unidentified`, or `Dead`, THE Workbench SHALL pass nothing to the UI_Reducer and SHALL not prevent the browser default.
+13. WHEN a keydown without Ctrl or Meta arrives whose `key` has two or more code points and contains a non-ASCII character (for example a decomposed `e` + U+0301), THE Workbench SHALL pass that `key` to the UI_Reducer as Inserted_Text instead of as a key.
 
 ### Requirement 7: Command menu
 
@@ -169,6 +182,8 @@ Engine facts this feature builds on (verified against the source):
 3. WHILE the Cursor cell has an `ok: false` Cell_Result, THE Backtest_Panel SHALL show the Spooky_Prefix followed by the engine's error message.
 4. WHILE the Cursor cell is empty, THE Backtest_Panel SHALL show no metrics and no chart.
 5. THE function that converts a `pnl` array to SVG polyline points SHALL be pure and SHALL be covered by Vitest unit tests, including an all-zero `pnl` input.
+6. WHILE no Recalc_Response matching the latest request id has been received since startup and no dataset load error has been reported, THE Backtest_Panel SHALL show the Loading_Message in place of the empty-cell line.
+7. WHEN the first matching Recalc_Response arrives or a dataset load error is reported, THE Backtest_Panel SHALL stop showing the Loading_Message and SHALL show the display defined by criteria 1–4; a stale Recalc_Response SHALL not end the Loading_Message.
 
 ### Requirement 9: Error display
 
@@ -201,6 +216,7 @@ Engine facts this feature builds on (verified against the source):
 4. THE Demo_Sheet SHALL give every non-empty cell a Note describing the cell's idea.
 5. THE Demo_Sheet formulas SHALL use only engine function names from the Function_Reference and numeric-literal time-series windows.
 6. WHEN the Message_Handler evaluates the Demo_Sheet against the bundled Dataset_File, THE Message_Handler SHALL return `ok: true` for every Demo_Sheet cell, verified by a Vitest test.
+7. THE Demo_Sheet SHALL contain E1 = `XRANK(-ROLLSTD(returns, 20))` with the Note `low-volatility tilt`, replacing the earlier `XZSCORE(D1)`, whose backtest weights equal D1's after the per-day demean and scaling.
 
 ### Requirement 12: Steering and documentation
 

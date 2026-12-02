@@ -4,6 +4,7 @@
  *
  * Purely a function of its props. Keyboard handling lives in App via the
  * reducer; the viewport is already scrolled to keep the cursor visible.
+ * Clicking a data cell reports its address through `onSelect` (5.9–5.12).
  */
 import type { ReactElement } from 'react';
 import type { CellResult } from '../engine/protocol.js';
@@ -22,6 +23,11 @@ export interface GridProps {
   results: Record<string, CellResult>;
   cursor: string;
   viewport: Viewport;
+  /**
+   * Called with the Cell_Address when a data cell is clicked (5.9). Headers
+   * have no handler (5.12). The reducer validates the address and the mode.
+   */
+  onSelect?: (address: string) => void;
 }
 
 /** Zero-based indices `start .. start+count-1`, clipped to `[0, limit)`. */
@@ -32,7 +38,7 @@ function indexRange(start: number, count: number, limit: number): number[] {
   return out;
 }
 
-export function Grid({ sheet, results, cursor, viewport }: GridProps): ReactElement {
+export function Grid({ sheet, results, cursor, viewport, onSelect }: GridProps): ReactElement {
   const cols = indexRange(viewport.col0, viewport.cols, COLUMN_COUNT);
   const rows = indexRange(viewport.row0, viewport.rows, ROW_COUNT);
 
@@ -87,6 +93,7 @@ export function Grid({ sheet, results, cursor, viewport }: GridProps): ReactElem
                   aria-label={summary === '' ? addr : `${addr} ${summary}`}
                   title={formula}
                   data-addr={addr}
+                  onClick={onSelect === undefined ? undefined : () => onSelect(addr)}
                 >
                   {summary}
                 </td>

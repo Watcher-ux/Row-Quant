@@ -8,7 +8,8 @@
  *
  * - `ok: true`  -> metrics, PnL_Chart, and first/last date captions (8.1, 8.2).
  * - `ok: false` -> `SPOOKY_PREFIX` + engine error (8.3).
- * - no result   -> an empty-state line; no metrics and no chart (8.4).
+ * - no result   -> an empty-state line; no metrics and no chart (8.4), or the
+ *                  Loading_Message while `loading` is true (8.6, 8.7).
  *
  * CSS classes are the `.rq-backtest*` set documented in `workbench.css`.
  */
@@ -27,7 +28,16 @@ export interface BacktestPanelProps {
    * dataset has loaded. `pnl[k]` is realized on `dates[k + 1]`.
    */
   dates: readonly string[] | undefined;
+  /**
+   * True until the first matching Recalc_Response or a load error (8.6, 8.7).
+   * While true and `result` is undefined, the Loading_Message replaces the
+   * empty-cell line.
+   */
+  loading: boolean;
 }
+
+/** Loading_Message (8.6), with U+00D7 and U+2026. */
+export const LOADING_MESSAGE = 'Loading 10 years \u00d7 100 stocks\u2026';
 
 /** SVG user-space size; the element is stretched to the panel by CSS. */
 const CHART_WIDTH = 600;
@@ -109,7 +119,7 @@ function OkBody({ result, dates }: { result: OkResult; dates: readonly string[] 
   );
 }
 
-export function BacktestPanel({ result, address, dates }: BacktestPanelProps) {
+export function BacktestPanel({ result, address, dates, loading }: BacktestPanelProps) {
   const modifier =
     result === undefined ? ' rq-backtest--empty' : result.ok ? '' : ' rq-backtest--err';
 
@@ -117,7 +127,13 @@ export function BacktestPanel({ result, address, dates }: BacktestPanelProps) {
     <section className={'rq-backtest' + modifier} aria-label={`${address} backtest`}>
       <h2 className="rq-backtest__title">{address} BACKTEST</h2>
       {result === undefined ? (
-        <p className="rq-backtest__empty">No backtest: cell is empty or not yet calculated.</p>
+        loading ? (
+          <p className="rq-backtest__empty rq-backtest__empty--loading" role="status">
+            {LOADING_MESSAGE}
+          </p>
+        ) : (
+          <p className="rq-backtest__empty">No backtest: cell is empty or not yet calculated.</p>
+        )
       ) : result.ok ? (
         <OkBody result={result} dates={dates} />
       ) : (

@@ -27,6 +27,7 @@
  *   .rq-backtest--err            modifier: cursor cell is ok:false (8.3)
  *   .rq-backtest__title          heading line, e.g. "A1 BACKTEST"
  *   .rq-backtest__empty          placeholder text for an empty cell
+ *   .rq-backtest__empty--loading modifier: Loading_Message before the first result (8.6)
  *   .rq-backtest__error          SPOOKY_PREFIX + engine error text
  *   .rq-backtest__metrics        <dl> of metrics
  *   .rq-backtest__metric         <div> wrapping one <dt>/<dd> pair
@@ -243,6 +244,8 @@
   text-align: right;
   color: var(--rq-fg);
   background: var(--rq-bg);
+  /* Data cells are clickable to move the cursor (Requirement 5.9). */
+  cursor: pointer;
 }
 
 .rq-grid__cell--err {
@@ -355,6 +358,10 @@
 .rq-backtest__empty {
   margin: 0;
   color: var(--rq-fg-dim);
+}
+
+.rq-backtest__empty--loading {
+  color: var(--rq-fg);
 }
 
 .rq-backtest__error,
