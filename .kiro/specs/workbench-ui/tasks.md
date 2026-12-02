@@ -364,7 +364,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - Add the keyboard flow and the `/B /C /S /L /T /?` commands
     - _Requirements: 12.3_
 
-- [-] 13. Final checkpoint and summary
+- [x] 13. Final checkpoint and summary
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Confirm `tests/engine/performance.test.ts` and the dependency lists in `package.json` are unchanged across the feature (`git diff` against the commit before Wave 1)
   - Search the files added by this feature for `any` types and for catch blocks that discard the caught error; fix any finding
