@@ -1,0 +1,51 @@
+/*
+ * CRT_Effect (Requirement 10): scanlines plus a slow flicker over the Workbench.
+ *
+ * Wiring: App puts the class `crt` on the Workbench root element when
+ * `crtEnabled` is true (toggled by /T). Every rule below is scoped under
+ * `.crt`, so without that class this file has no effect at all.
+ *
+ * Contrast (10.1): the overlay is black at most 8% opacity on a stripe, which
+ * multiplies a covered pixel's sRGB channels by 0.92 (relative luminance by
+ * about 0.83). Text on black keeps a ratio of at least 7:1 under the darkest
+ * stripe as long as its unmodified ratio is at least 8.2:1; the bright green
+ * text used by workbench.css is well above that. The flicker only lowers the
+ * overlay's opacity, which lightens text, so it never reduces contrast below
+ * the static scanlines.
+ *
+ * Motion (10.3): the flicker is one smooth opacity cycle every 6 s (far below
+ * 3 flashes per second). Under prefers-reduced-motion: reduce it is removed
+ * and the scanlines stay static.
+ */
+
+.crt::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 3px
+  );
+  animation: crt-flicker 6s ease-in-out infinite;
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt::after {
+    animation: none;
+  }
+}

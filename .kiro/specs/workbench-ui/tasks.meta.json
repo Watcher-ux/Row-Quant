@@ -87,6 +87,10 @@
     "7.12 Add property test for the CRT toggle to `tests/ui/reducer.prop.test.ts`": {
       "status": "passed",
       "lastRunTimestamp": 1796211619826
+    },
+    "9.3 Write property test for chart geometry in `tests/ui/chart.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796212457609
     }
   },
   "executionHistory": {
@@ -865,6 +869,11 @@
         "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796211664699
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211777652
       }
     ],
     "9.1 Implement `chartGeometry(pnl, width, height)` in `src/ui/chart.ts`": [
@@ -872,6 +881,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206228216
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211785834
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211990979
       }
     ],
     "9.2 Write unit tests in `tests/ui/chart.test.ts`": [
@@ -879,6 +898,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206228322
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212224361
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212407356
       }
     ],
     "9.3 Write property test for chart geometry in `tests/ui/chart.prop.test.ts`": [
@@ -886,6 +915,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206228422
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212225949
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212494000
       }
     ],
     "9.4 Implement `src/ui/ErrorBoundary.tsx`": [
@@ -893,6 +932,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206228551
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211787458
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211991246
       }
     ],
     "9.5 Implement `src/ui/Grid.tsx`": [
@@ -900,6 +949,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206228676
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211787858
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211991822
       }
     ],
     "9.6 Implement `src/ui/StatusLine.tsx`": [
@@ -907,6 +966,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206228794
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211789007
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211992788
       }
     ],
     "9.7 Implement `src/ui/EditLine.tsx`, `src/ui/CommandMenu.tsx`, and `src/ui/HelpView.tsx`": [
@@ -914,6 +983,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206228903
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211790041
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211993768
       }
     ],
     "9.8 Implement `src/ui/BacktestPanel.tsx`": [
@@ -921,6 +1000,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206229019
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212226221
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212407912
       }
     ],
     "10.1 Create `src/ui/workbench.css`": [
@@ -928,6 +1017,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206229144
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212005065
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212217766
       }
     ],
     "10.2 Create `src/ui/crt.css`": [
@@ -935,6 +1034,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206229254
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212005383
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212218287
       }
     ],
     "10.3 Implement `src/ui/App.tsx` and wire it into `src/main.tsx`": [
@@ -942,6 +1051,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206229365
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212500444
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212820700
       }
     ],
     "10.4 Remove unused Vite template leftovers": [
@@ -949,6 +1068,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206229475
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212820888
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212928158
       }
     ],
     "11. Checkpoint: Wave 4 gate": [
@@ -956,6 +1085,11 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206229596
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212934363
       }
     ],
     "12.1 Amend `.kiro/steering/product.md`": [
@@ -1038,6 +1172,20 @@
         "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796211652615
+      }
+    ],
+    "9. Wave 4: Chart and components": [
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212494104
+      }
+    ],
+    "10. Wave 4: Styling, App wiring, and cleanup": [
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796212928335
       }
     ]
   }

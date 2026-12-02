@@ -1,9 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App from './ui/App.tsx'
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root')
+if (rootElement === null) throw new Error('Missing #root element in index.html')
+
+createRoot(rootElement).render(
   <StrictMode>
     <App />
   </StrictMode>,

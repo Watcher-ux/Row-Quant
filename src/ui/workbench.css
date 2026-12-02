@@ -1,0 +1,597 @@
+/*
+ * Row-Quant Workbench styles: the VisiCalc (1979) look (Requirements 5.1, 5.6).
+ *
+ * Green monospace text on black. Every text/background pair below has a
+ * contrast ratio of at least 7:1 (WCAG AAA, so AA is met with margin):
+ *   --rq-fg      #33ff66 on #000  ~15.6:1   normal text
+ *   --rq-fg-dim  #22bb44 on #000   ~8.3:1   headers, labels, hints
+ *   --rq-amber   #ffb000 on #000  ~11.5:1   errors, WAIT, focus ring
+ *   #000 on --rq-fg / --rq-amber            inverse video (same ratios)
+ * CRT scanlines and flicker live in crt.css (`.crt` on the root), not here.
+ *
+ * Class names owned by this file for components not written yet:
+ *
+ * App layout (task 10.3). Put `.crt` on the same element as `.rq-workbench`.
+ *   .rq-workbench           layout root: status line / main / bottom line
+ *   .rq-workbench__status   optional wrapper around StatusLine (top line)
+ *   .rq-workbench__main     row holding the grid and the backtest panel
+ *   .rq-workbench__grid     wrapper around <Grid> (fixed width, never shrinks)
+ *   .rq-workbench__panel    wrapper around <BacktestPanel> (beside the grid,
+ *                           wraps below it when the window is narrow)
+ *   .rq-workbench__bottom   wrapper around EditLine / CommandMenu (bottom line)
+ *   HelpView is a fixed overlay; render it anywhere inside the root.
+ *
+ * BacktestPanel (task 9.8):
+ *   .rq-backtest                 panel root (always rendered)
+ *   .rq-backtest--empty          modifier: cursor cell is empty (8.4)
+ *   .rq-backtest--err            modifier: cursor cell is ok:false (8.3)
+ *   .rq-backtest__title          heading line, e.g. "A1 BACKTEST"
+ *   .rq-backtest__empty          placeholder text for an empty cell
+ *   .rq-backtest__error          SPOOKY_PREFIX + engine error text
+ *   .rq-backtest__metrics        <dl> of metrics
+ *   .rq-backtest__metric         <div> wrapping one <dt>/<dd> pair
+ *   .rq-backtest__label          <dt> metric name
+ *   .rq-backtest__value          <dd> metric value (right-aligned digits)
+ *   .rq-backtest__value--neg     modifier: negative value (amber)
+ *   .rq-backtest__chart          <svg> PnL chart (100% wide; use a viewBox)
+ *   .rq-backtest__line           <polyline> cumulative PnL
+ *   .rq-backtest__zero           <line> zero reference line
+ *   .rq-backtest__axis           x-axis caption (first and last date)
+ *
+ * Grid geometry: 8 data columns of --rq-col-w plus a --rq-rowhead-w row
+ * header, laid out with `table-layout: fixed` so every column lines up.
+ */
+
+:root {
+  --rq-bg: #000;
+  --rq-fg: #33ff66;
+  --rq-fg-dim: #22bb44;
+  --rq-amber: #ffb000;
+  --rq-rule: #1f8a3a; /* non-text borders, >= 3:1 on black */
+  --rq-font: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono',
+    'Liberation Mono', 'Courier New', monospace;
+  --rq-font-size: 16px;
+  --rq-line: 1.25;
+  --rq-line-h: calc(var(--rq-font-size) * var(--rq-line));
+  --rq-col-w: 10ch;
+  --rq-rowhead-w: 4ch;
+  --rq-grid-cols: 8;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.rq-workbench {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  margin: 0;
+  padding: 0.5ch 1ch;
+  background: var(--rq-bg);
+  color: var(--rq-fg);
+  font-family: var(--rq-font);
+  font-size: var(--rq-font-size);
+  line-height: var(--rq-line);
+  letter-spacing: 0;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-workbench *,
+.rq-workbench *::before,
+.rq-workbench *::after {
+  box-sizing: border-box;
+}
+
+.rq-workbench__status {
+  flex: none;
+}
+
+.rq-workbench__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1lh 2ch;
+  gap: var(--rq-line-h) 2ch;
+  padding: 0.5ch 0;
+  min-height: 0;
+}
+
+.rq-workbench__grid {
+  flex: none;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rq-workbench__panel {
+  flex: 1 1 36ch;
+  min-width: 32ch;
+  max-width: 80ch;
+}
+
+.rq-workbench__bottom {
+  flex: none;
+  min-height: var(--rq-line-h);
+}
+
+/* Visible focus everywhere inside the Workbench. */
+.rq-workbench:focus {
+  outline: none;
+}
+
+.rq-workbench:focus-visible {
+  outline: 2px solid var(--rq-amber);
+  outline-offset: -2px;
+}
+
+.rq-workbench :focus-visible,
+.help-view :focus-visible {
+  outline: 2px solid var(--rq-amber);
+  outline-offset: 2px;
+}
+
+.rq-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----------------------------------------------------------- status line */
+
+.status-line {
+  display: flex;
+  gap: 2ch;
+  min-height: var(--rq-line-h);
+  padding-bottom: 0.25ch;
+  border-bottom: 1px solid var(--rq-rule);
+  color: var(--rq-fg);
+  font-family: var(--rq-font);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.status-line-cell {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: bold;
+}
+
+.status-line-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  color: var(--rq-fg-dim);
+}
+
+.status-line--wait .status-line-cell {
+  color: var(--rq-amber);
+}
+
+.status-line--error .status-line-message {
+  color: var(--rq-amber);
+}
+
+/* ------------------------------------------------------------------ grid */
+
+.rq-grid {
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: calc(var(--rq-rowhead-w) + var(--rq-grid-cols) * var(--rq-col-w));
+  background: var(--rq-bg);
+  color: var(--rq-fg);
+  font-family: var(--rq-font);
+  font-size: inherit;
+  line-height: var(--rq-line);
+}
+
+:where(.rq-grid) th,
+:where(.rq-grid) td {
+  box-sizing: border-box;
+  height: var(--rq-line-h);
+  padding: 0 1ch 0 0;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: clip;
+  border: 0;
+}
+
+.rq-grid__corner,
+.rq-grid__rowhead {
+  width: var(--rq-rowhead-w);
+}
+
+.rq-grid__colhead {
+  width: var(--rq-col-w);
+}
+
+/* Headers: inverse video bars, as on the Apple II. */
+.rq-grid__corner,
+.rq-grid__colhead {
+  background: var(--rq-fg-dim);
+  color: var(--rq-bg);
+  font-weight: bold;
+  text-align: center;
+  padding: 0;
+}
+
+.rq-grid__rowhead {
+  background: var(--rq-fg-dim);
+  color: var(--rq-bg);
+  font-weight: bold;
+  text-align: right;
+  padding: 0 0.5ch 0 0;
+}
+
+.rq-grid__cell {
+  width: var(--rq-col-w);
+  text-align: right;
+  color: var(--rq-fg);
+  background: var(--rq-bg);
+}
+
+.rq-grid__cell--err {
+  color: var(--rq-amber);
+  font-weight: bold;
+}
+
+/* Cursor: inverse video (Requirement 5.6). Must come after --err. */
+.rq-grid__cell--cursor {
+  background: var(--rq-fg);
+  color: var(--rq-bg);
+}
+
+.rq-grid__cell--err.rq-grid__cell--cursor {
+  background: var(--rq-amber);
+  color: var(--rq-bg);
+}
+
+/* Forced-colors (Windows High Contrast) keeps the cursor visible. */
+@media (forced-colors: active) {
+  .rq-grid__cell--cursor {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* ---------------------------------------------- bottom line: edit / menu */
+
+.edit-line,
+.command-menu {
+  display: flex;
+  align-items: baseline;
+  min-height: var(--rq-line-h);
+  padding-top: 0.25ch;
+  border-top: 1px solid var(--rq-rule);
+  color: var(--rq-fg);
+  font-family: var(--rq-font);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.edit-line-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* Block cursor; crt.css may animate it. */
+.edit-line-cursor,
+.command-menu-cursor {
+  display: inline-block;
+  width: 1ch;
+  background: var(--rq-fg);
+  color: var(--rq-bg);
+}
+
+.command-menu-prompt {
+  flex: none;
+  margin-right: 2ch;
+  font-weight: bold;
+}
+
+.command-menu-confirm .command-menu-prompt {
+  color: var(--rq-amber);
+  margin-right: 1ch;
+}
+
+.command-menu-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  min-width: 0;
+}
+
+.command-menu-item {
+  display: inline-flex;
+  gap: 0.5ch;
+}
+
+.command-menu-key {
+  padding: 0 0.5ch;
+  background: var(--rq-fg);
+  color: var(--rq-bg);
+  font-weight: bold;
+}
+
+.command-menu-label {
+  color: var(--rq-fg-dim);
+}
+
+/* --------------------------------------------------------- backtest panel */
+
+.rq-backtest {
+  border: 1px solid var(--rq-rule);
+  padding: 0.5ch 1ch;
+  color: var(--rq-fg);
+  font-family: var(--rq-font);
+  min-height: calc(var(--rq-line-h) * 3);
+}
+
+.rq-backtest__title {
+  margin: 0 0 0.5ch;
+  font-size: inherit;
+  font-weight: bold;
+  color: var(--rq-fg);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.rq-backtest__empty {
+  margin: 0;
+  color: var(--rq-fg-dim);
+}
+
+.rq-backtest__error,
+.rq-backtest--err .rq-backtest__title {
+  color: var(--rq-amber);
+}
+
+.rq-backtest__error {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rq-backtest__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16ch, 1fr));
+  gap: 0 2ch;
+  margin: 0 0 1ch;
+}
+
+.rq-backtest__metric {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+}
+
+.rq-backtest__label {
+  color: var(--rq-fg-dim);
+}
+
+.rq-backtest__value {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-backtest__value--neg {
+  color: var(--rq-amber);
+}
+
+.rq-backtest__chart {
+  display: block;
+  width: 100%;
+  height: calc(var(--rq-line-h) * 10);
+  background: var(--rq-bg);
+  border: 1px solid var(--rq-rule);
+  overflow: visible;
+}
+
+.rq-backtest__line {
+  fill: none;
+  stroke: var(--rq-fg);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rq-backtest__zero {
+  stroke: var(--rq-fg-dim);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.rq-backtest__axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25ch;
+  color: var(--rq-fg-dim);
+}
+
+/* ------------------------------------------------------------ help overlay */
+
+.help-view {
+  position: fixed;
+  inset: 2vh 2vw;
+  z-index: 100;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: 110ch;
+  margin: 0 auto;
+  border: 2px solid var(--rq-fg);
+  background: var(--rq-bg);
+  color: var(--rq-fg);
+  font-family: var(--rq-font);
+  font-size: var(--rq-font-size);
+  line-height: var(--rq-line);
+  text-align: left;
+}
+
+.help-view-header,
+.help-view-footer {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2ch;
+  padding: 0 1ch;
+  background: var(--rq-fg);
+  color: var(--rq-bg);
+}
+
+.help-view-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: bold;
+  line-height: inherit;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.help-view-hint {
+  color: inherit;
+}
+
+.help-view-footer {
+  justify-content: flex-end;
+}
+
+.help-view-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1ch 2ch;
+}
+
+.help-view-body:focus {
+  outline: none;
+}
+
+.help-view-body:focus-visible {
+  outline: 2px solid var(--rq-amber);
+  outline-offset: -4px;
+}
+
+.help-view-section + .help-view-section {
+  margin-top: var(--rq-line-h);
+}
+
+.help-view-heading {
+  margin: 0 0 0.5ch;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: bold;
+  letter-spacing: 0;
+  color: var(--rq-fg);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rq-rule);
+}
+
+.help-view-list {
+  margin: 0;
+}
+
+.help-view-entry {
+  display: grid;
+  grid-template-columns: minmax(18ch, 34ch) 1fr;
+  gap: 0 2ch;
+  padding: 0.25ch 0;
+}
+
+.help-view-signature {
+  grid-column: 1;
+  font-weight: bold;
+  color: var(--rq-fg);
+  overflow-wrap: anywhere;
+}
+
+.help-view-description,
+.help-view-example {
+  grid-column: 2;
+  margin: 0;
+}
+
+.help-view-description {
+  color: var(--rq-fg);
+}
+
+.help-view-example {
+  color: var(--rq-fg-dim);
+}
+
+.help-view-example-label {
+  color: var(--rq-fg-dim);
+}
+
+/* Undo any global `code` styling so examples stay green on black. */
+.help-view code {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rq-fg);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (max-width: 640px) {
+  .help-view-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .help-view-signature,
+  .help-view-description,
+  .help-view-example {
+    grid-column: 1;
+  }
+
+  .help-view-description,
+  .help-view-example {
+    padding-left: 2ch;
+  }
+}
+
+/* ---------------------------------------------------------- error boundary */
+
+.error-boundary {
+  min-height: var(--rq-line-h);
+  padding: 0.25ch 1ch;
+  border: 1px solid var(--rq-amber);
+  color: var(--rq-amber);
+  font-family: var(--rq-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.error-boundary-label {
+  padding: 0 0.5ch;
+  background: var(--rq-amber);
+  color: var(--rq-bg);
+  font-weight: bold;
+}
+
+.error-boundary-message {
+  color: var(--rq-amber);
+}

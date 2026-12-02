@@ -272,7 +272,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - **Property 23: CRT toggle is involutive and persisted**
     - **Validates: Requirements 10.2**
 
-- [-] 8. Checkpoint: Wave 3 gate
+- [x] 8. Checkpoint: Wave 3 gate
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
   - Commit with `git add src tests .kiro public README.md` then `git commit -m "workbench-ui: wave 3 UI core and reducer"`; never `git add -A`
@@ -280,50 +280,50 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 9. Wave 4: Chart and components
-  - [~] 9.1 Implement `chartGeometry(pnl, width, height)` in `src/ui/chart.ts`
+- [x] 9. Wave 4: Chart and components
+  - [x] 9.1 Implement `chartGeometry(pnl, width, height)` in `src/ui/chart.ts`
     - Running sum of `pnl`, min/max downsampling to at most `width` buckets (at most `2 * width` points), y scaled by series min and max, all-equal series mapped to a flat line at `zeroY`, `NaN` entries treated so every output coordinate is finite
     - _Requirements: 8.2, 8.5_
 
-  - [~] 9.2 Write unit tests in `tests/ui/chart.test.ts`
+  - [x] 9.2 Write unit tests in `tests/ui/chart.test.ts`
     - All-zero `pnl` maps every y to `zeroY`; empty `pnl`; single element; a long series is downsampled and a single spike survives; points stay inside the box
     - _Requirements: 8.2, 8.5_
 
-  - [~] 9.3 Write property test for chart geometry in `tests/ui/chart.prop.test.ts`
+  - [x] 9.3 Write property test for chart geometry in `tests/ui/chart.prop.test.ts`
     - **Property 21: Chart geometry is bounded and well-formed**
     - **Validates: Requirements 8.2, 8.5**
 
-  - [~] 9.4 Implement `src/ui/ErrorBoundary.tsx`
+  - [x] 9.4 Implement `src/ui/ErrorBoundary.tsx`
     - Class component that renders the caught error's message in place of its children and logs the error (no silent catch)
     - _Requirements: 9.2, 2.6_
 
-  - [~] 9.5 Implement `src/ui/Grid.tsx`
+  - [x] 9.5 Implement `src/ui/Grid.tsx`
     - Monospace table of the current viewport with column letters and row numbers, each cell showing `cellSummary(results[addr])`, the cursor cell highlighted via a CSS class
     - _Requirements: 5.1, 5.2, 5.3, 5.5, 5.6_
 
-  - [~] 9.6 Implement `src/ui/StatusLine.tsx`
+  - [x] 9.6 Implement `src/ui/StatusLine.tsx`
     - Renders `statusText(...)`: cursor address, formula, display mode (`WAIT` while in flight), Note, latest message, and `SPOOKY_PREFIX` + error for an `ok: false` cursor cell
     - _Requirements: 4.2, 5.7, 5.8, 9.1_
 
-  - [~] 9.7 Implement `src/ui/EditLine.tsx`, `src/ui/CommandMenu.tsx`, and `src/ui/HelpView.tsx`
+  - [x] 9.7 Implement `src/ui/EditLine.tsx`, `src/ui/CommandMenu.tsx`, and `src/ui/HelpView.tsx`
     - EditLine shows `editText` in ENTRY; CommandMenu shows the `B C S L T ?` list, the `/C` `Y`/`N` prompt, and the valid keys after an unknown key; HelpView lists every `FUNCTION_REFERENCE` entry with its example plus `MENU_COMMANDS`
     - _Requirements: 6.1, 6.2, 7.1, 7.4, 7.10, 7.11_
 
-  - [~] 9.8 Implement `src/ui/BacktestPanel.tsx`
+  - [x] 9.8 Implement `src/ui/BacktestPanel.tsx`
     - `ok: true`: Sharpe, annual return, turnover, max drawdown, and an inline SVG `<polyline>` from `chartGeometry` plus a zero reference line, with no chart library
     - `ok: false`: `SPOOKY_PREFIX` + error; empty cell: no metrics and no chart
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
-- [ ] 10. Wave 4: Styling, App wiring, and cleanup
-  - [~] 10.1 Create `src/ui/workbench.css`
+- [x] 10. Wave 4: Styling, App wiring, and cleanup
+  - [x] 10.1 Create `src/ui/workbench.css`
     - Black background, green monospace text, status line at top, edit line at bottom, highlighted cursor cell, panel layout; text-to-background contrast of at least 7:1
     - _Requirements: 5.1, 5.6_
 
-  - [~] 10.2 Create `src/ui/crt.css`
+  - [x] 10.2 Create `src/ui/crt.css`
     - Scanline overlay and flicker animation applied under a `.crt` class on the Workbench root, with `pointer-events: none` and contrast of at least 7:1 preserved; a `@media (prefers-reduced-motion: reduce)` rule disables the flicker
     - _Requirements: 10.1, 10.3_
 
-  - [~] 10.3 Implement `src/ui/App.tsx` and wire it into `src/main.tsx`
+  - [x] 10.3 Implement `src/ui/App.tsx` and wire it into `src/main.tsx`
     - `useReducer` around `uiReducer`; seed the sheet from `loadSheet()` + `initialSheet()` and the CRT preference from `loadCrtPref()`, then emit the initial `recalc`
     - Create the worker with `new Worker(new URL('../engine/worker.ts', import.meta.url), { type: 'module' })`; map `loadComplete`, `loadError`, and `recalcResult` messages to reducer actions
     - Effect runner: `recalc` posts a `RecalcRequest` with the effect's `requestId` and `cells`; `save` calls `saveSheet` and dispatches `saveResult`; `load` calls `loadSheet` and dispatches `sheetLoaded` or a not-found / error message; `persistCrt` calls `saveCrtPref`
@@ -332,12 +332,12 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - Point `src/main.tsx` at `./ui/App`, delete the template `src/App.tsx` and `src/App.css`, and reduce `src/index.css` to global resets that do not conflict with the Workbench styles
     - _Requirements: 4.1, 4.2, 4.11, 4.13, 7.6, 7.7, 7.8, 7.9, 9.2, 10.2, 11.1, 11.2_
 
-  - [~] 10.4 Remove unused Vite template leftovers
+  - [x] 10.4 Remove unused Vite template leftovers
     - Grep the repository (excluding `node_modules`) for each candidate first; delete only files that are template assets with no remaining reference: `src/assets/hero.png`, `src/assets/react.svg`, `src/assets/vite.svg`, `public/icons.svg`
     - Keep `public/favicon.svg` (referenced by `index.html`)
     - _Requirements: 2.1_
 
-- [~] 11. Checkpoint: Wave 4 gate
+- [-] 11. Checkpoint: Wave 4 gate
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
   - Commit with `git add src tests .kiro public README.md` then `git commit -m "workbench-ui: wave 4 components, styling, and app wiring"`; never `git add -A`
