@@ -6,6 +6,7 @@
  */
 
 import type { CellInput } from '../engine/protocol.js';
+import { DEMO_SHEET } from './demo.js';
 
 /** Logical editing mode of the UI. `WAIT` is derived for display in format.ts. */
 export type Mode = 'READY' | 'ENTRY' | 'MENU' | 'WAIT';
@@ -167,4 +168,28 @@ export function nonEmptyCells(sheet: Sheet): CellInput[] {
     .filter((addr) => !isEmptyFormula(sheet[addr].formula))
     .sort(compareAddresses)
     .map((addr) => ({ cell: addr, formula: sheet[addr].formula }));
+}
+
+export const SAVED_SHEET_MESSAGE = 'Loaded saved sheet';
+export const DEMO_SHEET_MESSAGE = 'Demo sheet loaded. Type / for commands, /? for help';
+
+/** Copy a sheet cell by cell so callers never share Cell objects with the source. */
+function copySheet(sheet: Readonly<Sheet>): Sheet {
+  const out: Sheet = {};
+  for (const addr of Object.keys(sheet)) {
+    out[addr] = { formula: sheet[addr].formula, note: sheet[addr].note };
+  }
+  return out;
+}
+
+/**
+ * Startup sheet (Requirements 11.1, 11.2): the Saved_Sheet when present
+ * (already validated by `storage.parseSheet`), else a fresh copy of the
+ * Demo_Sheet, plus the Status_Line message to show.
+ */
+export function initialSheet(saved: Sheet | null): { sheet: Sheet; message: string } {
+  if (saved !== null) {
+    return { sheet: saved, message: SAVED_SHEET_MESSAGE };
+  }
+  return { sheet: copySheet(DEMO_SHEET), message: DEMO_SHEET_MESSAGE };
 }

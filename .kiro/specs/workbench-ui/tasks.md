@@ -154,7 +154,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 6. Wave 3: Pure UI modules
+- [x] 6. Wave 3: Pure UI modules
   - [x] 6.0 Fix max/min parsing (user-approved engine change)
     - Parser (`src/engine/parser.ts`): when a function call is named `max` or `min` with exactly 2 arguments, produce `BinaryOp` with op `max`/`min` (left = arg 0, right = arg 1) instead of a `FunctionCall`. With any other argument count, return a parse error saying it takes exactly 2 arguments (e.g. "max takes exactly 2 arguments, got 1"), with position info like other parse errors
     - Keep the printer's function-call form (`max(a, b)`) in `src/engine/ast.ts` so it round-trips
@@ -180,47 +180,47 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - `MENU_COMMANDS` describing `/B /C /S /L /T /?` for the help view and menu prompt
     - _Requirements: 7.1, 7.10_
 
-  - [~] 6.4 Implement `src/ui/demo.ts` and add `initialSheet(saved)` to `src/ui/model.ts`
+  - [x] 6.4 Implement `src/ui/demo.ts` and add `initialSheet(saved)` to `src/ui/model.ts`
     - `DEMO_SHEET` with the six cells A1–F1 and their Notes from the design table, including F1 = `ROLLCORR(D1, returns, 20)` with the Note `20-day correlation of D1 with same-day returns`
     - `initialSheet(saved: Sheet | null)` returns the saved sheet when present, else the Demo_Sheet, plus a Status_Line message
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5_
 
-  - [~] 6.5 Implement `src/ui/storage.ts`
+  - [x] 6.5 Implement `src/ui/storage.ts`
     - Pure `serializeSheet` / `parseSheet(text): Result<Sheet, string>` that rejects malformed JSON and values that are not a valid sheet (bad address, non-string formula or note)
     - `saveSheet`, `loadSheet`, `saveCrtPref`, `loadCrtPref` wrapping `localStorage` with one fixed key each; every catch returns or reports the caught error's message
     - _Requirements: 7.6, 7.7, 7.8, 7.9, 10.2, 2.6_
 
-  - [~] 6.6 Write property test for cell summary formatting in `tests/ui/format.prop.test.ts`
+  - [x] 6.6 Write property test for cell summary formatting in `tests/ui/format.prop.test.ts`
     - **Property 19: Cell summary formatting**
     - **Validates: Requirements 5.5**
 
-  - [~] 6.7 Add property test for the spooky error prefix to `tests/ui/format.prop.test.ts`
+  - [x] 6.7 Add property test for the spooky error prefix to `tests/ui/format.prop.test.ts`
     - **Property 20: Error text carries the spooky prefix**
     - **Validates: Requirements 8.3, 9.1**
 
-  - [~] 6.8 Write unit tests in `tests/ui/model.test.ts` and `tests/ui/functions.test.ts`
+  - [x] 6.8 Write unit tests in `tests/ui/model.test.ts` and `tests/ui/functions.test.ts`
     - Model: address round trip, clamping at A1 and Z99, viewport scrolling at each edge, `nonEmptyCells` skips whitespace formulas, `initialSheet` with and without a saved sheet
     - Functions: exactly the 13 names plus `max` and `min` (added by task 6.0), and every example parses with `parse` from `src/engine/parser.ts`
     - _Requirements: 5.2, 5.3, 5.4, 7.10, 11.1, 11.2_
 
-  - [~] 6.9 Write property test for sheet serialization in `tests/ui/storage.prop.test.ts`
+  - [x] 6.9 Write property test for sheet serialization in `tests/ui/storage.prop.test.ts`
     - **Property 17: Sheet serialization round-trips**
     - **Validates: Requirements 7.6, 7.9**
 
-  - [~] 6.10 Write the demo sheet integration test in `tests/engine/demo.test.ts`
+  - [x] 6.10 Write the demo sheet integration test in `tests/engine/demo.test.ts`
     - Read `public/data/market.json` with `node:fs`, run `buildMarketData`, send every `DEMO_SHEET` cell through `handleMessage`, and assert every result is `ok: true`
     - Assert every demo cell has a non-empty Note, at least one cell beyond A1–D1 references another demo cell, and every function name used appears in `FUNCTION_REFERENCE`
     - _Requirements: 11.3, 11.4, 11.5, 11.6_
 
-- [ ] 7. Wave 3: UI reducer
-  - [~] 7.1 Implement `uiReducer` in `src/ui/reducer.ts`
+- [x] 7. Wave 3: UI reducer
+  - [x] 7.1 Implement `uiReducer` in `src/ui/reducer.ts`
     - `UiState`, `UiAction`, `Effect` as in the design; returns `{ state, effects }` and never touches `localStorage`, the worker, or the clock
     - Implement every transition in the design's key table: arrow navigation (also while `recalcInFlight`), Enter and printable keys into ENTRY, ENTRY edit/Backspace/Enter/Escape, `/` menu with `B C S L T ?`, `/C` Y/N/Escape confirmation, unknown menu key, help Escape
     - Whenever a `recalc` effect is emitted, set `latestRequestId = state.latestRequestId + 1` and `recalcInFlight = true`, and carry that id in the effect (`{ type: 'recalc', requestId, cells }`); `responseReceived` applies results only when ids match
     - Handle `loadComplete`, `loadError` (sets the message and clears `recalcInFlight`), `sheetLoaded`, `saveResult`, and `crtPrefLoaded`
     - _Requirements: 4.2, 4.11, 5.4, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 10.2_
 
-  - [~] 7.2 Write unit tests in `tests/ui/reducer.test.ts`
+  - [x] 7.2 Write unit tests in `tests/ui/reducer.test.ts`
     - Navigation: each arrow, clamping at the edges, viewport scroll
     - Edit: Enter opens ENTRY with the current formula, a printable key opens ENTRY with that character, Backspace edits
     - Commit: stores the formula, empty/whitespace removes the cell, leading `"` stored verbatim, emits `recalc` with all non-empty cells
@@ -229,50 +229,50 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - Worker messages: stale `responseReceived` ignored, matching one applied, `loadError` sets the message and clears `recalcInFlight`, each `recalc` effect carries the new `latestRequestId`
     - _Requirements: 4.2, 4.11, 5.4, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 10.2_
 
-  - [~] 7.3 Write property test for navigation in `tests/ui/reducer.prop.test.ts`
+  - [x] 7.3 Write property test for navigation in `tests/ui/reducer.prop.test.ts`
     - Create the arbitrary `UiState` and sheet generators used by the later reducer properties
     - **Property 10: Navigation stays in bounds and visible**
     - **Validates: Requirements 5.3, 5.4**
 
-  - [~] 7.4 Add property test for formula commit to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.4 Add property test for formula commit to `tests/ui/reducer.prop.test.ts`
     - **Property 11: Formula commit stores verbatim and requests the non-empty cells**
     - **Validates: Requirements 6.3, 6.5, 6.6**
 
-  - [~] 7.5 Add property test for entry escape to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.5 Add property test for entry escape to `tests/ui/reducer.prop.test.ts`
     - **Property 12: Entry escape is a no-op on the sheet**
     - **Validates: Requirements 6.4**
 
-  - [~] 7.6 Add property test for printable keys opening entry to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.6 Add property test for printable keys opening entry to `tests/ui/reducer.prop.test.ts`
     - **Property 13: Printable characters open entry with that character**
     - **Validates: Requirements 6.2**
 
-  - [~] 7.7 Add property test for `/B` to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.7 Add property test for `/B` to `tests/ui/reducer.prop.test.ts`
     - **Property 14: Blank clears only the cursor cell**
     - **Validates: Requirements 7.3**
 
-  - [~] 7.8 Add property test for `/C` confirmation to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.8 Add property test for `/C` confirmation to `tests/ui/reducer.prop.test.ts`
     - **Property 15: Clear confirmation**
     - **Validates: Requirements 7.5**
 
-  - [~] 7.9 Add property test for unknown menu keys to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.9 Add property test for unknown menu keys to `tests/ui/reducer.prop.test.ts`
     - **Property 16: Unknown menu key keeps the menu open**
     - **Validates: Requirements 7.11**
 
-  - [~] 7.10 Add property test for stale responses to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.10 Add property test for stale responses to `tests/ui/reducer.prop.test.ts`
     - Generate interleavings of commits (which emit `recalc`) and responses with arbitrary ids
     - **Property 18: Stale responses are discarded**
     - **Validates: Requirements 4.11**
 
-  - [~] 7.11 Add property test for navigation during WAIT to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.11 Add property test for navigation during WAIT to `tests/ui/reducer.prop.test.ts`
     - Use `displayMode` from `format.ts` for the displayed-mode check
     - **Property 22: WAIT preserves navigation**
     - **Validates: Requirements 5.8**
 
-  - [~] 7.12 Add property test for the CRT toggle to `tests/ui/reducer.prop.test.ts`
+  - [x] 7.12 Add property test for the CRT toggle to `tests/ui/reducer.prop.test.ts`
     - **Property 23: CRT toggle is involutive and persisted**
     - **Validates: Requirements 10.2**
 
-- [~] 8. Checkpoint: Wave 3 gate
+- [-] 8. Checkpoint: Wave 3 gate
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
   - Commit with `git add src tests .kiro public README.md` then `git commit -m "workbench-ui: wave 3 UI core and reducer"`; never `git add -A`

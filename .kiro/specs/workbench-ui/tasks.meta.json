@@ -35,6 +35,58 @@
     "4.8 Add property test for reference-error propagation to `tests/engine/recalc.prop.test.ts`": {
       "status": "passed",
       "lastRunTimestamp": 1796207909774
+    },
+    "6.6 Write property test for cell summary formatting in `tests/ui/format.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796209226916
+    },
+    "6.9 Write property test for sheet serialization in `tests/ui/storage.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796210025095
+    },
+    "6.7 Add property test for the spooky error prefix to `tests/ui/format.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796210371715
+    },
+    "7.3 Write property test for navigation in `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796210554956
+    },
+    "7.4 Add property test for formula commit to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796210745529
+    },
+    "7.5 Add property test for entry escape to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796210817395
+    },
+    "7.6 Add property test for printable keys opening entry to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796210900162
+    },
+    "7.7 Add property test for `/B` to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796210988588
+    },
+    "7.8 Add property test for `/C` confirmation to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211090907
+    },
+    "7.9 Add property test for unknown menu keys to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211315580
+    },
+    "7.10 Add property test for stale responses to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211412934
+    },
+    "7.11 Add property test for navigation during WAIT to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211525344
+    },
+    "7.12 Add property test for the CRT toggle to `tests/ui/reducer.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211619826
     }
   },
   "executionHistory": {
@@ -485,6 +537,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225885
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209116283
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209722350
       }
     ],
     "6.5 Implement `src/ui/storage.ts`": [
@@ -492,6 +554,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225987
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209117089
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209723346
       }
     ],
     "6.6 Write property test for cell summary formatting in `tests/ui/format.prop.test.ts`": [
@@ -499,6 +571,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226084
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209123998
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209723492
       }
     ],
     "6.7 Add property test for the spooky error prefix to `tests/ui/format.prop.test.ts`": [
@@ -506,6 +588,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226188
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209756491
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210431706
       }
     ],
     "6.8 Write unit tests in `tests/ui/model.test.ts` and `tests/ui/functions.test.ts`": [
@@ -513,6 +605,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226290
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209758383
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210093087
       }
     ],
     "6.9 Write property test for sheet serialization in `tests/ui/storage.prop.test.ts`": [
@@ -520,6 +622,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226403
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209758515
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210093409
       }
     ],
     "6.10 Write the demo sheet integration test in `tests/engine/demo.test.ts`": [
@@ -527,6 +639,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226507
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209759543
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210315481
       }
     ],
     "7.1 Implement `uiReducer` in `src/ui/reducer.ts`": [
@@ -534,6 +656,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226606
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796209760313
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210315650
       }
     ],
     "7.2 Write unit tests in `tests/ui/reducer.test.ts`": [
@@ -541,6 +673,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226713
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210439215
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210619952
       }
     ],
     "7.3 Write property test for navigation in `tests/ui/reducer.prop.test.ts`": [
@@ -548,6 +690,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226818
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210439935
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210620098
       }
     ],
     "7.4 Add property test for formula commit to `tests/ui/reducer.prop.test.ts`": [
@@ -555,6 +707,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206226923
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210628523
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210761371
       }
     ],
     "7.5 Add property test for entry escape to `tests/ui/reducer.prop.test.ts`": [
@@ -562,6 +724,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227021
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210761978
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210845479
       }
     ],
     "7.6 Add property test for printable keys opening entry to `tests/ui/reducer.prop.test.ts`": [
@@ -569,6 +741,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227141
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210845976
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210929165
       }
     ],
     "7.7 Add property test for `/B` to `tests/ui/reducer.prop.test.ts`": [
@@ -576,6 +758,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227249
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210929831
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211015738
       }
     ],
     "7.8 Add property test for `/C` confirmation to `tests/ui/reducer.prop.test.ts`": [
@@ -583,6 +775,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227349
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211016515
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211120318
       }
     ],
     "7.9 Add property test for unknown menu keys to `tests/ui/reducer.prop.test.ts`": [
@@ -590,6 +792,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227455
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211121018
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211329999
       }
     ],
     "7.10 Add property test for stale responses to `tests/ui/reducer.prop.test.ts`": [
@@ -597,6 +809,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227615
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211330780
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211453507
       }
     ],
     "7.11 Add property test for navigation during WAIT to `tests/ui/reducer.prop.test.ts`": [
@@ -604,6 +826,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227745
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211454297
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211557281
       }
     ],
     "7.12 Add property test for the CRT toggle to `tests/ui/reducer.prop.test.ts`": [
@@ -611,6 +843,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227857
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211557991
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211652492
       }
     ],
     "8. Checkpoint: Wave 3 gate": [
@@ -618,6 +860,11 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206227975
+      },
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211664699
       }
     ],
     "9.1 Implement `chartGeometry(pnl, width, height)` in `src/ui/chart.ts`": [
@@ -777,6 +1024,20 @@
         "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796209047248
+      }
+    ],
+    "6. Wave 3: Pure UI modules": [
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796210431804
+      }
+    ],
+    "7. Wave 3: UI reducer": [
+      {
+        "executionId": "310d2986-7e1f-4712-bc03-fdf01f9fc675",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796211652615
       }
     ]
   }
