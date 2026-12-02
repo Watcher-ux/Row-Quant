@@ -318,7 +318,7 @@ export interface ParseError {
 // Recursive-Descent Parser
 // ============================================================================
 
-import type { ASTNode, BinaryOperator, UnaryOperator } from './ast';
+import type { ASTNode, BinaryOperator } from './ast';
 
 /**
  * Parser class encapsulates parsing state and methods.

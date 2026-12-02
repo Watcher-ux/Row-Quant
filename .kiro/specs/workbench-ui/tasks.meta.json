@@ -1,0 +1,515 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.0 Record the pre-fix test baseline": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206222732
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206242406
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206373178
+      }
+    ],
+    "1.1 Make the `Matrix` imports type-only in `src/engine/backtest.ts` and `src/engine/operators.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206222886
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206378927
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206452658
+      }
+    ],
+    "1.2 Remove the unused `UnaryOperator` import from `src/engine/parser.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206223060
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206379927
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206453521
+      }
+    ],
+    "1.3 Import `defineConfig` from `vitest/config` in `vite.config.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206223184
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206380530
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206454068
+      }
+    ],
+    "1.4 Enable strict mode in `tsconfig.app.json` and `tsconfig.node.json`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206223316
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206459295
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206526052
+      }
+    ],
+    "2. Checkpoint: Wave 1 gate": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206223447
+      },
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206531711
+      }
+    ],
+    "3.1 Implement `src/data/loader.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206223561
+      }
+    ],
+    "3.2 Write unit tests in `tests/data/loader.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206223694
+      }
+    ],
+    "3.3 Write property test for field conversion layout in `tests/data/loader.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206223872
+      }
+    ],
+    "3.4 Add property test for derived fields to `tests/data/loader.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224022
+      }
+    ],
+    "3.5 Add property test for sector codes to `tests/data/loader.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224114
+      }
+    ],
+    "3.6 Add property test for located rejection of invalid datasets to `tests/data/loader.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224214
+      }
+    ],
+    "4.1 Create `src/engine/protocol.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224339
+      }
+    ],
+    "4.2 Implement the pure handler `handleMessage(market, request)` in `src/engine/recalc.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224464
+      }
+    ],
+    "4.3 Write unit tests in `tests/engine/recalc.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224586
+      }
+    ],
+    "4.4 Write property test for parse-error passthrough in `tests/engine/recalc.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224690
+      }
+    ],
+    "4.5 Add property test for result coverage and request id to `tests/engine/recalc.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224797
+      }
+    ],
+    "4.6 Add property test for cycle marking to `tests/engine/recalc.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206224944
+      }
+    ],
+    "4.7 Add property test for successful results matching the backtest to `tests/engine/recalc.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225047
+      }
+    ],
+    "4.8 Add property test for reference-error propagation to `tests/engine/recalc.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225148
+      }
+    ],
+    "4.9 Implement the worker entry `src/engine/worker.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225254
+      }
+    ],
+    "4.10 Write unit test for the engine import boundary in `tests/engine/boundary.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225354
+      }
+    ],
+    "5. Checkpoint: Wave 2 gate": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225456
+      }
+    ],
+    "6.1 Implement `src/ui/model.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225562
+      }
+    ],
+    "6.2 Implement `src/ui/format.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225684
+      }
+    ],
+    "6.3 Implement `src/ui/functions.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225788
+      }
+    ],
+    "6.4 Implement `src/ui/demo.ts` and add `initialSheet(saved)` to `src/ui/model.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225885
+      }
+    ],
+    "6.5 Implement `src/ui/storage.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206225987
+      }
+    ],
+    "6.6 Write property test for cell summary formatting in `tests/ui/format.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226084
+      }
+    ],
+    "6.7 Add property test for the spooky error prefix to `tests/ui/format.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226188
+      }
+    ],
+    "6.8 Write unit tests in `tests/ui/model.test.ts` and `tests/ui/functions.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226290
+      }
+    ],
+    "6.9 Write property test for sheet serialization in `tests/ui/storage.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226403
+      }
+    ],
+    "6.10 Write the demo sheet integration test in `tests/engine/demo.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226507
+      }
+    ],
+    "7.1 Implement `uiReducer` in `src/ui/reducer.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226606
+      }
+    ],
+    "7.2 Write unit tests in `tests/ui/reducer.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226713
+      }
+    ],
+    "7.3 Write property test for navigation in `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226818
+      }
+    ],
+    "7.4 Add property test for formula commit to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206226923
+      }
+    ],
+    "7.5 Add property test for entry escape to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227021
+      }
+    ],
+    "7.6 Add property test for printable keys opening entry to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227141
+      }
+    ],
+    "7.7 Add property test for `/B` to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227249
+      }
+    ],
+    "7.8 Add property test for `/C` confirmation to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227349
+      }
+    ],
+    "7.9 Add property test for unknown menu keys to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227455
+      }
+    ],
+    "7.10 Add property test for stale responses to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227615
+      }
+    ],
+    "7.11 Add property test for navigation during WAIT to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227745
+      }
+    ],
+    "7.12 Add property test for the CRT toggle to `tests/ui/reducer.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227857
+      }
+    ],
+    "8. Checkpoint: Wave 3 gate": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206227975
+      }
+    ],
+    "9.1 Implement `chartGeometry(pnl, width, height)` in `src/ui/chart.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206228216
+      }
+    ],
+    "9.2 Write unit tests in `tests/ui/chart.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206228322
+      }
+    ],
+    "9.3 Write property test for chart geometry in `tests/ui/chart.prop.test.ts`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206228422
+      }
+    ],
+    "9.4 Implement `src/ui/ErrorBoundary.tsx`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206228551
+      }
+    ],
+    "9.5 Implement `src/ui/Grid.tsx`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206228676
+      }
+    ],
+    "9.6 Implement `src/ui/StatusLine.tsx`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206228794
+      }
+    ],
+    "9.7 Implement `src/ui/EditLine.tsx`, `src/ui/CommandMenu.tsx`, and `src/ui/HelpView.tsx`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206228903
+      }
+    ],
+    "9.8 Implement `src/ui/BacktestPanel.tsx`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229019
+      }
+    ],
+    "10.1 Create `src/ui/workbench.css`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229144
+      }
+    ],
+    "10.2 Create `src/ui/crt.css`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229254
+      }
+    ],
+    "10.3 Implement `src/ui/App.tsx` and wire it into `src/main.tsx`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229365
+      }
+    ],
+    "10.4 Remove unused Vite template leftovers": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229475
+      }
+    ],
+    "11. Checkpoint: Wave 4 gate": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229596
+      }
+    ],
+    "12.1 Amend `.kiro/steering/product.md`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229716
+      }
+    ],
+    "12.2 Amend `.kiro/steering/tech.md`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229839
+      }
+    ],
+    "12.3 Amend `.kiro/steering/structure.md`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206229960
+      }
+    ],
+    "12.4 Update `README.md`": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206230078
+      }
+    ],
+    "13. Final checkpoint and summary": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206230187
+      }
+    ],
+    "1. Wave 1: Build fixes": [
+      {
+        "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206526181
+      }
+    ]
+  }
+}

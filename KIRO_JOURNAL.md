@@ -54,3 +54,14 @@ Used Vibe mode, not a spec: a one-off fetch script doesn't need requirements and
   - The window argument was read from `matrix.data[0]` of any expression, so `ROLLMEAN(close, close*3)` was silently accepted.
   - Kiro had lowered numRuns in some property tests "for speed", which hid the hang rather than fixing it.
   - Only wave 1 was committed. Kiro stopped mid-commit for the rest.
+
+## 2026-12-01: function names, VisiCalc style
+
+Renamed every formula function to uppercase spreadsheet names to match the 1979 theme: XRANK, XZSCORE, XSCALE, SECTOR_DEMEAN, LAG, CHANGE, ROLLMEAN, ROLLSUM, ROLLSTD, ROLLRANK, ROLLWMA, ROLLCORR and IF. Data fields stay lowercase (`close`, `volume`), so a formula reads like `XRANK(CHANGE(close, 5))`. The parser needed no change because it treats any identifier followed by `(` as a function call. The rename went through the code, the tests, both specs, the steering docs and git history in one pass. All 422 existing tests passed afterwards. The in-progress bug-fix spec and its tests were carried over with the new names, so Kiro can resume it.
+
+## 2026-12-01: window bug fixed (Bug Fix mode)
+
+Bug Fix mode turned the review finding into its own spec, `ts-window-bound-fix`: a formal bug condition, 10 behaviours that must not change, and an 8-task plan.
+- **Order of work:** first a test that reproduces the bug (it failed on the old code: `ROLLRANK(close, 1e8)` took 1.8–2.4 s), then preservation property tests recording what currently works, then the fix, then the reproduction test passing.
+- **The fix:** every rolling function returns all-NaN immediately when the window is larger than the number of days, and the window argument now has to be a numeric literal.
+- **Verified independently:** `ROLLRANK(close, 1e8)` takes 0.37 ms (was 1,781 ms). `ROLLMEAN(close, 1e21)` returns instantly. `ROLLMEAN(close, close*3)` now gives a clear error. `evaluate.prop.test.ts`, which used to hang, finishes in 2 s. 11 of its 13 property tests are back to 1,000 runs (the timing test uses 16, one other uses 200), and the whole suite passes (521 tests).

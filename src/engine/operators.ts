@@ -5,7 +5,8 @@
  * and element-wise operators with correct NaN handling.
  */
 
-import { Matrix, createMatrix } from './ast.js';
+import { createMatrix } from './ast.js';
+import type { Matrix } from './ast.js';
 
 // ============================================================================
 // Time-Series Operators (per stock, across days)

@@ -5,7 +5,8 @@
  * performance metrics using delay-1 backtesting.
  */
 
-import { Matrix, createMatrix } from './ast.js';
+import { createMatrix } from './ast.js';
+import type { Matrix } from './ast.js';
 
 /**
  * Result of a backtest containing daily PnL and performance metrics.

@@ -136,7 +136,7 @@
   - The file is not picked up by Vitest and duplicates `tests/engine/operators.test.ts`
   - _Requirements: 3.10_
 
-- [-] 8. Checkpoint - Ensure all tests pass and commit
+- [x] 8. Checkpoint - Ensure all tests pass and commit
   - Run `npm test -- --run`; confirm every test file finishes (none hang) and every test passes, and that the task 2 baseline pass list is still passing
   - If anything fails, fix it without lowering `numRuns` or weakening/deleting tests; ask the user if questions arise
   - Stage with `git add src tests .kiro README.md` (never `git add -A`), check `git status` shows only intended changes (including the deleted backup file)
