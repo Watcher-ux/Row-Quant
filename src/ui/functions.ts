@@ -124,7 +124,7 @@ const DATA_FIELDS: Readonly<Record<DataFieldName, string>> = {
   low: 'Daily low price',
   close: 'Daily close price',
   volume: 'Daily share volume',
-  vwap: 'Daily volume-weighted average price',
+  vwap: 'Typical price (high + low + close) / 3, an approximation of VWAP',
   returns: 'Close-to-close return: close[t] / close[t-1] - 1',
   sector: 'Sector group label, for SECTOR_DEMEAN',
 };

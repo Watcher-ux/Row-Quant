@@ -337,7 +337,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - Keep `public/favicon.svg` (referenced by `index.html`)
     - _Requirements: 2.1_
 
-- [-] 11. Checkpoint: Wave 4 gate
+- [x] 11. Checkpoint: Wave 4 gate
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
   - Commit with `git add src tests .kiro public README.md` then `git commit -m "workbench-ui: wave 4 components, styling, and app wiring"`; never `git add -A`
@@ -345,26 +345,26 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 12. Wave 5: Steering and documentation
-  - [~] 12.1 Amend `.kiro/steering/product.md`
+- [x] 12. Wave 5: Steering and documentation
+  - [x] 12.1 Amend `.kiro/steering/product.md`
     - Remove natural-language mode from the core experience, add it to out of scope, and list `/T` (CRT toggle) among the `/` commands
     - _Requirements: 12.1_
 
-  - [~] 12.2 Amend `.kiro/steering/tech.md`
+  - [x] 12.2 Amend `.kiro/steering/tech.md`
     - State that the `/api/translate` serverless function is deferred and that deployment is currently a static site only
     - _Requirements: 12.2_
 
-  - [~] 12.3 Amend `.kiro/steering/structure.md`
+  - [x] 12.3 Amend `.kiro/steering/structure.md`
     - Drop the `api/translate.ts` line; add `src/engine/protocol.ts`, `src/engine/recalc.ts`, `src/data/loader.ts`, and the `src/ui/` modules; note that `tests/data` and `tests/ui` mirror `src/data` and `src/ui`
     - _Requirements: 12.4_
 
-  - [~] 12.4 Update `README.md`
+  - [x] 12.4 Update `README.md`
     - Add a screenshot placeholder
     - Add a formula reference: every data field (`open`, `high`, `low`, `close`, `volume`, `vwap`, `returns`, `sector`) with a one-line example, a note that `vwap` is the typical price `(high + low + close) / 3` and not a true volume-weighted price, every operator (`+ - * /`, comparisons `< > <= >= ==`, unary `-`, `abs sign log sqrt`, `max min`) with an example (`max` and `min` use function-call form, `max(close, open)` and `min(close, open)`), and all Function_Reference entries (the 13 functions plus `max` and `min`) with the same examples as `src/ui/functions.ts`
     - Add the keyboard flow and the `/B /C /S /L /T /?` commands
     - _Requirements: 12.3_
 
-- [~] 13. Final checkpoint and summary
+- [-] 13. Final checkpoint and summary
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Confirm `tests/engine/performance.test.ts` and the dependency lists in `package.json` are unchanged across the feature (`git diff` against the commit before Wave 1)
   - Search the files added by this feature for `any` types and for catch blocks that discard the caught error; fix any finding

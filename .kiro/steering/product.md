@@ -18,12 +18,11 @@ Students and hobbyist quants who know (or want to learn) spreadsheet-style expre
 - A cell holds either a data field (`close`, `volume`, `returns`...) or an expression (`XRANK(CHANGE(close, 5))`, `A1 * B2`).
 - Each cell evaluates to a matrix (days x stocks). The grid shows a one-line summary per cell (Sharpe, or ERR).
 - Selecting a cell shows its backtest: PnL curve, Sharpe, annual return, turnover, max drawdown.
-- `/` opens the VisiCalc-style command menu (e.g. /B blank, /C clear, /S save, /L load, /? help).
-- Natural-language mode: type `"buy stocks that dropped most this week"` and get formulas written into cells.
+- `/` opens the VisiCalc-style command menu (e.g. /B blank, /C clear, /S save, /L load, /T toggle CRT effect, /? help).
 - Errors never crash the app: a bad cell shows `ERR` and the reason in the status line.
 
 ## Out of scope
-Live trading, user accounts, intraday data, real-time feeds.
+Live trading, user accounts, intraday data, real-time feeds, natural-language mode (English to formulas), API calls (LLM or any other external service).
 
 ## Tone
 Faithful to 1979 in look and keyboard flow, modern in what it computes. Spooky touch allowed (Kiroween) but function first.

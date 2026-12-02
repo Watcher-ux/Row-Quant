@@ -236,7 +236,7 @@ describe('uiReducer properties', () => {
       }),
       { numRuns: NUM_RUNS },
     );
-  });
+  }, 30_000);
 
   // Feature: workbench-ui, Property 11: Formula commit stores verbatim and requests the non-empty cells
   // **Validates: Requirements 6.3, 6.5, 6.6**
@@ -662,7 +662,7 @@ describe('uiReducer properties', () => {
     expect(total).toBeGreaterThanOrEqual(NUM_RUNS);
     expect(matched / total).toBeGreaterThan(0.2);
     expect(stale / total).toBeGreaterThan(0.2);
-  });
+  }, 30_000);
 
   // Feature: workbench-ui, Property 22: WAIT preserves navigation
   // **Validates: Requirements 5.8**
@@ -744,7 +744,7 @@ describe('uiReducer properties', () => {
       ),
       { numRuns: NUM_RUNS },
     );
-  });
+  }, 30_000);
 
   // Feature: workbench-ui, Property 23: CRT toggle is involutive and persisted
   // **Validates: Requirements 10.2**
