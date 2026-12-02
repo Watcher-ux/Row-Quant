@@ -10,6 +10,7 @@ import type { ASTNode, Matrix } from '../../src/engine/ast.js';
 import { createMatrix } from '../../src/engine/ast.js';
 import type { DataFieldName, FunctionName } from '../../src/engine/ast.js';
 import { parse } from '../../src/engine/parser.js';
+import * as ops from '../../src/engine/operators.js';
 
 // ============================================================================
 // Test Helpers
@@ -1069,4 +1070,90 @@ describe('ts window fix - non-literal windows', () => {
       expect(result.error.message).toContain('numeric literal');
     });
   }
+});
+
+// ============================================================================
+// max/min via parse -> evaluate
+// ============================================================================
+
+describe('max/min parse to BinaryOp and evaluate element-wise', () => {
+  function parseEval(source: string, context: EvaluationContext): Matrix {
+    const parsed = parse(source);
+    if (!parsed.ok) throw new Error(`${source}: ${parsed.error.message}`);
+    const result = evaluate(parsed.value, context);
+    if (!result.ok) throw new Error(`${source}: ${result.error.message}`);
+    return result.value;
+  }
+
+  function expectSameMatrix(actual: Matrix, expected: Matrix): void {
+    expect(actual.nDays).toBe(expected.nDays);
+    expect(actual.nStocks).toBe(expected.nStocks);
+    expect(Array.from(actual.data)).toEqual(Array.from(expected.data));
+  }
+
+  it('max(close, open) parses to BinaryOp max', () => {
+    const parsed = parse('max(close, open)');
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.value).toEqual({
+      type: 'BinaryOp',
+      op: 'max',
+      left: { type: 'DataField', name: 'close' },
+      right: { type: 'DataField', name: 'open' },
+    });
+  });
+
+  it('max(close, open) equals ops.max_op(close, open)', () => {
+    const context = createTestContext();
+    expectSameMatrix(
+      parseEval('max(close, open)', context),
+      ops.max_op(context.data.close, context.data.open),
+    );
+  });
+
+  it('min(close, open) equals ops.min_op(close, open)', () => {
+    const context = createTestContext();
+    expectSameMatrix(
+      parseEval('min(close, open)', context),
+      ops.min_op(context.data.close, context.data.open),
+    );
+  });
+
+  it('NaN in either operand gives NaN', () => {
+    const context = createTestContext();
+    const n = context.data.close.nStocks;
+    const close = createMatrix(context.data.close.nDays, n);
+    close.data.set(context.data.close.data);
+    const open = createMatrix(context.data.open.nDays, n);
+    open.data.set(context.data.open.data);
+    close.data[0] = NaN; // left NaN at [0][0]
+    open.data[n + 1] = NaN; // right NaN at [1][1]
+    const ctx: EvaluationContext = { ...context, data: { ...context.data, close, open } };
+
+    for (const source of ['max(close, open)', 'min(close, open)']) {
+      const result = parseEval(source, ctx);
+      expect(Number.isNaN(result.data[0])).toBe(true);
+      expect(Number.isNaN(result.data[n + 1])).toBe(true);
+      expect(Number.isNaN(result.data[1])).toBe(false);
+    }
+  });
+
+  it('max(close) is a parse error with position info', () => {
+    const parsed = parse('max(close)');
+    expect(parsed.ok).toBe(false);
+    if (parsed.ok) return;
+    expect(parsed.error.message).toBe('max takes exactly 2 arguments, got 1');
+    expect(parsed.error.line).toBe(1);
+    expect(parsed.error.column).toBe(1);
+    expect(typeof parsed.error.position).toBe('number');
+  });
+
+  it('min(close, open, high) is a parse error', () => {
+    const parsed = parse('1 + min(close, open, high)');
+    expect(parsed.ok).toBe(false);
+    if (parsed.ok) return;
+    expect(parsed.error.message).toBe('min takes exactly 2 arguments, got 3');
+    expect(parsed.error.line).toBe(1);
+    expect(parsed.error.column).toBe(5);
+  });
 });

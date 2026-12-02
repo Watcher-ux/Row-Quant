@@ -118,6 +118,7 @@ The engine operates entirely in-browser within a Web Worker, ensuring non-blocki
 4.1.12. sqrt(x) returns NaN for x[t][i] < 0
 4.1.13. max(x, y) returns maximum of x[t][i] and y[t][i]
 4.1.14. min(x, y) returns minimum of x[t][i] and y[t][i]
+4.1.14a. max and min are written in function-call form `max(a, b)` / `min(a, b)` and parse to the binary operators max/min (BinaryOp, not FunctionCall); any argument count other than 2 is a parse error
 4.1.15. lt(x, y) returns 1 if x[t][i] < y[t][i], else 0
 4.1.16. gt(x, y) returns 1 if x[t][i] > y[t][i], else 0
 4.1.17. lte(x, y) returns 1 if x[t][i] <= y[t][i], else 0

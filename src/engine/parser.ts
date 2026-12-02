@@ -498,6 +498,14 @@ class Parser {
         }
         
         this.consume('RPAREN', `Expected ')' after function arguments`);
+
+        // max/min are written in function-call form but are binary operators
+        if (name === 'max' || name === 'min') {
+          if (args.length !== 2) {
+            this.error(`${name} takes exactly 2 arguments, got ${args.length}`, identifier);
+          }
+          return { type: 'BinaryOp', op: name, left: args[0], right: args[1] };
+        }
         
         // Function call
         return { type: 'FunctionCall', name: name as any, args };

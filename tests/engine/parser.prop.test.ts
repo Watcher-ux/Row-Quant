@@ -52,9 +52,8 @@ const arbitraryUnaryOp = fc.constantFrom<UnaryOperator>(
 );
 
 /**
- * Arbitrary for binary operators.
- * Note: max and min are excluded because they are only parseable as function calls,
- * not as infix binary operators.
+ * Arbitrary for binary operators. max and min print in function-call form
+ * (`max(a, b)`) and parse back to BinaryOp.
  */
 const arbitraryBinaryOp = fc.constantFrom<BinaryOperator>(
   'add',
@@ -65,7 +64,9 @@ const arbitraryBinaryOp = fc.constantFrom<BinaryOperator>(
   'gt',
   'lte',
   'gte',
-  'eq'
+  'eq',
+  'max',
+  'min'
 );
 
 /**
