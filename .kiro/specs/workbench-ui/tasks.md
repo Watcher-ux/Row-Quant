@@ -50,7 +50,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - If strict reports any error beyond the ones fixed in 1.1–1.3, stop and report the errors by file and line; do not edit engine code to silence them and do not turn strict back off
     - _Requirements: 1.4, 1.6, 1.7_
 
-- [-] 2. Checkpoint: Wave 1 gate
+- [x] 2. Checkpoint: Wave 1 gate
   - Run `npm run build` with strict on and confirm zero TypeScript errors (Requirements 1.4, 1.6)
   - Run `npm test`; report the number of Known_Perf_Failures observed (expected 7) and list any other failing test by name; confirm the pass/fail set matches the baseline recorded in task 1.0 (Requirements 1.5, 2.2, 2.3)
   - Do not modify `tests/engine/performance.test.ts` (Requirement 2.4)
@@ -58,8 +58,8 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
   - Run `git push` and report the result; if the push fails, stop and report it, and never force-push
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 3. Wave 2: Data loader
-  - [~] 3.1 Implement `src/data/loader.ts`
+- [x] 3. Wave 2: Data loader
+  - [x] 3.1 Implement `src/data/loader.ts`
     - Export `MarketData`, `LoadError`, the pure `buildMarketData(json: unknown): Result<MarketData, LoadError>`, and `loadMarketData(fetchFn: typeof fetch)`
     - Narrow `unknown` with explicit runtime checks; every error message names the offending key and, where relevant, the index
     - Build `open/high/low/close/volume` with `createMatrix`, `null` → `NaN`, value at `t * nStocks + i`
@@ -68,39 +68,39 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - `loadMarketData` fetches `/data/market.json`, parses JSON, calls `buildMarketData`, and returns a `LoadError` carrying the caught error's message on fetch or parse failure
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 2.6_
 
-  - [~] 3.2 Write unit tests in `tests/data/loader.test.ts`
+  - [x] 3.2 Write unit tests in `tests/data/loader.test.ts`
     - Small hand-written fixture (for example 4 days × 3 stocks)
     - Cases: `null` → `NaN`, value placement at `t * nStocks + i`, vwap values and vwap `NaN` propagation, returns formula including row 0, a zero previous close, and `NaN` closes, sector codes for unsorted and repeated sector names
     - One shape-validation case per defect in Requirement 3.7: missing key, empty `dates`, empty `tickers`, `sectors` length mismatch, non-string entry in `dates`/`tickers`/`sectors`, wrong field row count, wrong row length, non-finite entry (`NaN`, `Infinity`, string); each asserts the message names the key and index
     - `loadMarketData` with an injected fake fetch: success, rejected fetch, and invalid JSON, each without `any`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8_
 
-  - [~] 3.3 Write property test for field conversion layout in `tests/data/loader.prop.test.ts`
+  - [x] 3.3 Write property test for field conversion layout in `tests/data/loader.prop.test.ts`
     - Create the arbitrary valid Dataset_File generator (small dates × tickers, entries number or `null`) used by the later loader properties
     - **Property 1: Field conversion layout**
     - **Validates: Requirements 3.1, 3.2**
 
-  - [~] 3.4 Add property test for derived fields to `tests/data/loader.prop.test.ts`
+  - [x] 3.4 Add property test for derived fields to `tests/data/loader.prop.test.ts`
     - Include zero closes and `null` entries in generated data
     - **Property 2: Derived fields**
     - **Validates: Requirements 3.3, 3.4, 3.5**
 
-  - [~] 3.5 Add property test for sector codes to `tests/data/loader.prop.test.ts`
+  - [x] 3.5 Add property test for sector codes to `tests/data/loader.prop.test.ts`
     - **Property 3: Sector codes**
     - **Validates: Requirements 3.6**
 
-  - [~] 3.6 Add property test for located rejection of invalid datasets to `tests/data/loader.prop.test.ts`
+  - [x] 3.6 Add property test for located rejection of invalid datasets to `tests/data/loader.prop.test.ts`
     - Generate a valid dataset, inject exactly one defect from the Requirement 3.7 list, and assert the error names the key and index
     - **Property 4: Invalid datasets are rejected with a located message**
     - **Validates: Requirements 3.7**
 
-- [ ] 4. Wave 2: Protocol, recalc handler, and worker
-  - [~] 4.1 Create `src/engine/protocol.ts`
+- [x] 4. Wave 2: Protocol, recalc handler, and worker
+  - [x] 4.1 Create `src/engine/protocol.ts`
     - Types only: `CellInput`, `RecalcRequest`, `CellResult`, `RecalcResponse`, `LoadComplete`, `LoadError` message, `WorkerInbound`, `WorkerOutbound`, exactly as in the design
     - No imports from `src/ui/` and no runtime code
     - _Requirements: 4.10, 4.13_
 
-  - [~] 4.2 Implement the pure handler `handleMessage(market, request)` in `src/engine/recalc.ts`
+  - [x] 4.2 Implement the pure handler `handleMessage(market, request)` in `src/engine/recalc.ts`
     - Parse each cell; record parser error messages verbatim for failures
     - Build a `DependencyGraph` from parsed cells; if `getEvaluationOrder()` returns a `CycleError`, find every cyclic cell with a pure Tarjan SCC helper over the `extractCellReferences` map (component size > 1 or self-reference), `removeCell` each one, and call `getEvaluationOrder()` again; every cyclic cell gets `Circular dependency: <cell> is part of a cycle (A1 -> B1 -> A1)`. Do not rely on removing only the reported cycle (it misses cycles that share a removed cell)
     - Skip entries of the evaluation order that are not parsed, non-cyclic request cells (the order also lists referenced-but-undefined cells)
@@ -109,44 +109,44 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - Return exactly one result per requested cell and echo `requestId`; touch no worker globals; leave `graph.ts`, `evaluate.ts`, and `backtest.ts` unchanged
     - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.12, 2.6_
 
-  - [~] 4.3 Write unit tests in `tests/engine/recalc.test.ts`
+  - [x] 4.3 Write unit tests in `tests/engine/recalc.test.ts`
     - Use a small synthetic `MarketData` (built with `buildMarketData` from a fixture)
     - Cases: `ok: true` results whose metrics match a direct `backtest(evaluate(...))` call; parse errors carry the parser message; two disjoint cycles plus a self-reference mark every cycle cell; two cycles sharing a cell (`A1 = B1 + C1`, `B1 = A1`, `C1 = A1`) mark A1, B1, and C1 while an unrelated cell still evaluates; a cell downstream of a cycle reports the failed dependency; empty references name the empty cell; failed dependencies name the failed cell; a dimension mismatch (a `MarketData` whose `returns` shape differs from the fields) makes `backtest` throw and is caught as `ok: false` while other cells still get results; a non-literal window reports the evaluator error; the response echoes each distinct `requestId` (older and newer ids are returned unchanged so the UI can discard stale ones)
     - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.12_
 
-  - [~] 4.4 Write property test for parse-error passthrough in `tests/engine/recalc.prop.test.ts`
+  - [x] 4.4 Write property test for parse-error passthrough in `tests/engine/recalc.prop.test.ts`
     - Create the arbitrary sheet generator (cell addresses from a small pool, formulas mixing data fields, cell references, operators, and invalid strings) used by the later handler properties
     - **Property 5: Parse errors pass through**
     - **Validates: Requirements 4.4**
 
-  - [~] 4.5 Add property test for result coverage and request id to `tests/engine/recalc.prop.test.ts`
+  - [x] 4.5 Add property test for result coverage and request id to `tests/engine/recalc.prop.test.ts`
     - **Property 6: One result per request, with the request id**
     - **Validates: Requirements 4.3, 4.10**
 
-  - [~] 4.6 Add property test for cycle marking to `tests/engine/recalc.prop.test.ts`
+  - [x] 4.6 Add property test for cycle marking to `tests/engine/recalc.prop.test.ts`
     - Compute the expected cyclic set independently in the test (strongly connected components with more than one node, or a self-loop) and compare
     - **Property 7: Every cyclic cell is flagged and the rest are evaluated**
     - **Validates: Requirements 4.5**
 
-  - [~] 4.7 Add property test for successful results matching the backtest to `tests/engine/recalc.prop.test.ts`
+  - [x] 4.7 Add property test for successful results matching the backtest to `tests/engine/recalc.prop.test.ts`
     - **Property 8: Successful results match the backtest**
     - **Validates: Requirements 4.9**
 
-  - [~] 4.8 Add property test for reference-error propagation to `tests/engine/recalc.prop.test.ts`
+  - [x] 4.8 Add property test for reference-error propagation to `tests/engine/recalc.prop.test.ts`
     - **Property 9: Reference-error propagation**
     - **Validates: Requirements 4.6, 4.7**
 
-  - [~] 4.9 Implement the worker entry `src/engine/worker.ts`
+  - [x] 4.9 Implement the worker entry `src/engine/worker.ts`
     - On start call `loadMarketData(fetch)` once; post `loadError` with the reason on failure, else store the `MarketData` and post `loadComplete` with `dates` and `tickers`
     - `onmessage` passes each `RecalcRequest` to `handleMessage` and posts the response; a request that arrives before load completes is kept as `pending` (newest wins) and handled right after `loadComplete` is posted, so the startup recalc is not lost
     - Type the worker scope without `any` so `tsc -b` passes under the existing `["ES2023", "DOM"]` lib setting
     - _Requirements: 4.1, 4.2, 4.12, 4.13_
 
-  - [~] 4.10 Write unit test for the engine import boundary in `tests/engine/boundary.test.ts`
+  - [x] 4.10 Write unit test for the engine import boundary in `tests/engine/boundary.test.ts`
     - Read every `src/engine/*.ts` file with `node:fs` and assert none imports from `../ui`, `src/ui`, or `react`
     - _Requirements: 4.13_
 
-- [~] 5. Checkpoint: Wave 2 gate
+- [-] 5. Checkpoint: Wave 2 gate
   - Run `npm run build` (zero errors) and `npm test`; report the number of Known_Perf_Failures observed and list any other failing test by name
   - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
   - Commit with `git add src tests .kiro public README.md` then `git commit -m "workbench-ui: wave 2 data loader and engine worker"`; never `git add -A`

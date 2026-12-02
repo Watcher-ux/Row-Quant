@@ -1,5 +1,42 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.3 Write property test for field conversion layout in `tests/data/loader.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207060390
+    },
+    "3.4 Add property test for derived fields to `tests/data/loader.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207252675
+    },
+    "4.4 Write property test for parse-error passthrough in `tests/engine/recalc.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207279755
+    },
+    "3.5 Add property test for sector codes to `tests/data/loader.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207364446
+    },
+    "4.5 Add property test for result coverage and request id to `tests/engine/recalc.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207384569
+    },
+    "4.6 Add property test for cycle marking to `tests/engine/recalc.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207517688
+    },
+    "3.6 Add property test for located rejection of invalid datasets to `tests/data/loader.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207519027
+    },
+    "4.7 Add property test for successful results matching the backtest to `tests/engine/recalc.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207751456
+    },
+    "4.8 Add property test for reference-error propagation to `tests/engine/recalc.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796207909774
+    }
+  },
   "executionHistory": {
     "1.0 Record the pre-fix test baseline": [
       {
@@ -96,6 +133,11 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206531711
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206803756
       }
     ],
     "3.1 Implement `src/data/loader.ts`": [
@@ -103,6 +145,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206223561
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206809551
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206968778
       }
     ],
     "3.2 Write unit tests in `tests/data/loader.test.ts`": [
@@ -110,6 +162,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206223694
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206983859
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207149983
       }
     ],
     "3.3 Write property test for field conversion layout in `tests/data/loader.prop.test.ts`": [
@@ -117,6 +179,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206223872
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206984226
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207150897
       }
     ],
     "3.4 Add property test for derived fields to `tests/data/loader.prop.test.ts`": [
@@ -124,6 +196,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224022
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207157545
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207316086
       }
     ],
     "3.5 Add property test for sector codes to `tests/data/loader.prop.test.ts`": [
@@ -131,6 +213,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224114
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207324795
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207434100
       }
     ],
     "3.6 Add property test for located rejection of invalid datasets to `tests/data/loader.prop.test.ts`": [
@@ -138,6 +230,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224214
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207442165
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207555037
       }
     ],
     "4.1 Create `src/engine/protocol.ts`": [
@@ -145,6 +247,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224339
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206809887
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206969040
       }
     ],
     "4.2 Implement the pure handler `handleMessage(market, request)` in `src/engine/recalc.ts`": [
@@ -152,6 +264,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224464
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796206984869
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207151504
       }
     ],
     "4.3 Write unit tests in `tests/engine/recalc.test.ts`": [
@@ -159,6 +281,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224586
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207158546
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207317023
       }
     ],
     "4.4 Write property test for parse-error passthrough in `tests/engine/recalc.prop.test.ts`": [
@@ -166,6 +298,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224690
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207159517
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207318544
       }
     ],
     "4.5 Add property test for result coverage and request id to `tests/engine/recalc.prop.test.ts`": [
@@ -173,6 +315,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224797
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207325999
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207435727
       }
     ],
     "4.6 Add property test for cycle marking to `tests/engine/recalc.prop.test.ts`": [
@@ -180,6 +332,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206224944
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207442868
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207555564
       }
     ],
     "4.7 Add property test for successful results matching the backtest to `tests/engine/recalc.prop.test.ts`": [
@@ -187,6 +349,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225047
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207561611
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207807096
       }
     ],
     "4.8 Add property test for reference-error propagation to `tests/engine/recalc.prop.test.ts`": [
@@ -194,6 +366,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225148
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207807465
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208006188
       }
     ],
     "4.9 Implement the worker entry `src/engine/worker.ts`": [
@@ -201,6 +383,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225254
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207160160
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207318757
       }
     ],
     "4.10 Write unit test for the engine import boundary in `tests/engine/boundary.test.ts`": [
@@ -208,6 +400,16 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225354
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207326390
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207435105
       }
     ],
     "5. Checkpoint: Wave 2 gate": [
@@ -215,6 +417,11 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206225456
+      },
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208021633
       }
     ],
     "6.1 Implement `src/ui/model.ts`": [
@@ -509,6 +716,20 @@
         "executionId": "a174f0cd-b291-4571-9fb9-71f03cbd2586",
         "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
         "timestamp": 1796206526181
+      }
+    ],
+    "3. Wave 2: Data loader": [
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796207555201
+      }
+    ],
+    "4. Wave 2: Protocol, recalc handler, and worker": [
+      {
+        "executionId": "107c1af2-46be-47a7-b9bb-1d2bd11a3352",
+        "chatSessionId": "sess_20da87cf-a936-4599-affb-1797a7529a6d",
+        "timestamp": 1796208006380
       }
     ]
   }
