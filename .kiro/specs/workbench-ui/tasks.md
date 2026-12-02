@@ -374,7 +374,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
 
-- [ ] 14. UI fixes: click, paste, loading message, demo E1
+- [x] 14. UI fixes: click, paste, loading message, demo E1
   - [x] 14.1 Click to select a cell
     - `src/ui/reducer.ts`: add the action `{ type: 'select'; address: string }` to `UiAction`. In READY (including while `recalcInFlight`, i.e. WAIT) with help closed, set `cursor = address` and `viewport = scrollViewport(viewport, address)`, no effects. An address failing `isValidAddress` from `model.ts` is a no-op. In ENTRY, MENU, or with `helpOpen`, return the state unchanged so typed text is never lost
     - `src/ui/Grid.tsx`: add an optional `onSelect?: (address: string) => void` prop, called from `onClick` on data `<td>` cells only (no handler on the corner, column, or row headers)
@@ -409,7 +409,7 @@ Language: TypeScript (strict rules from `tech.md`), React 19, Vite, Vitest, fast
     - `README.md` does not list the demo cells today; update it only if a demo-cell listing exists when the task runs
     - _Requirements: 11.3, 11.4, 11.5, 11.6, 11.7_
 
-  - [-] 14.5 Checkpoint: build, test, and commit the UI fixes
+  - [x] 14.5 Checkpoint: build, test, and commit the UI fixes
     - Run `npm run build` (zero errors) and `npm test`; the only allowed failures are the Known_Perf_Failures in `tests/engine/performance.test.ts`; report their count and list any other failing test by name
     - Do not modify `tests/engine/performance.test.ts`; confirm `package.json` has no new dependencies
     - Stage with `git add src tests .kiro public README.md` (never `git add -A`) and commit once with message `workbench-ui: click to select, paste, loading message, demo E1`. Do NOT push

@@ -65,3 +65,10 @@ Bug Fix mode turned the review finding into its own spec, `ts-window-bound-fix`:
 - **Order of work:** first a test that reproduces the bug (it failed on the old code: `ROLLRANK(close, 1e8)` took 1.8–2.4 s), then preservation property tests recording what currently works, then the fix, then the reproduction test passing.
 - **The fix:** every rolling function returns all-NaN immediately when the window is larger than the number of days, and the window argument now has to be a numeric literal.
 - **Verified independently:** `ROLLRANK(close, 1e8)` takes 0.37 ms (was 1,781 ms). `ROLLMEAN(close, 1e21)` returns instantly. `ROLLMEAN(close, close*3)` now gives a clear error. `evaluate.prop.test.ts`, which used to hang, finishes in 2 s. 11 of its 13 property tests are back to 1,000 runs (the timing test uses 16, one other uses 200), and the whole suite passes (521 tests).
+
+## 2026-12-02: workbench UI (Quick Spec), max/min bug, live deploy
+
+- **Quick Spec, 5 waves, 781 tests** (172 of them for the UI), including 11 property-test files. Before writing any code, Kiro pushed back on the plan in four places: a fourth build error, a missing control for the CRT effect, marking every cell in a cycle, and swapping one demo formula that made no financial sense.
+- **Kiro found a real engine bug on its own.** While checking that every `/?` help example actually evaluates, it noticed that `max(a, b)` and `min(a, b)` parsed as unknown function calls and always showed ERR, even though the evaluator handled them. Fixed with my approval, with tests that go through parse then evaluate.
+- **Property tests in the UI caught two edge cases:** `/` followed by `ſ` (U+017F) ran `/S`, because JavaScript upper-cases that character to S; and a PnL curve with a near-zero range drew NaN coordinates.
+- **Deployed to Vercel** at row-quant.vercel.app, which now auto-deploys on every push to main. Checked live: the demo sheet computes (A1 Sharpe −0.26), `XRANK(max(close, open))` works, and a bad formula shows the spooky error.
